@@ -1,0 +1,630 @@
+/* ==========================================================================
+   FEUILLE DE STYLE : Abidjan Campus Map (Thème Cyber-Émeraude / Nocturne)
+   Projet L2 MIAGE - Institut Universitaire d'Abidjan (IUA)
+   ========================================================================== */
+
+/* Variables CSS globales pour la palette, la typographie et les bordures */
+:root {
+  --bg-canvas: #070b0e;
+  --bg-panel: rgba(12, 19, 24, 0.92);
+  --bg-surface-hover: rgba(0, 245, 160, 0.06);
+  --bg-surface-active: rgba(0, 245, 160, 0.12);
+  --border-subtle: rgba(0, 245, 160, 0.22);
+  --border-hairline: rgba(139, 148, 158, 0.18);
+
+  --accent-emerald: #00f5a0;
+  --accent-amber: #ffb800;
+  --accent-sky: #38bdf8;
+  --accent-coral: #ff5c77;
+
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Réinitialisation de base pour un dimensionnement prévisible */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mise en page globale en colonne : en-tête compact + espace de travail plein écran */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   EN-TÊTE COMPACT
+   ========================================================================== */
+.entete-application {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.85rem 1.5rem;
+  background-color: rgba(10, 16, 20, 0.96);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.entete-identite {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.titre-principal {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.sous-titre-academique {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.entete-compteur {
+  flex-shrink: 0;
+}
+
+.compteur-valeur {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-emerald);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   ESPACE DE TRAVAIL (2 COLONNES SUR DESKTOP : GAUCHE PANNEAU / DROITE CARTE)
+   ========================================================================== */
+.espace-travail {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Panneau latéral gauche semi-transparent */
+.panneau-lateral {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+}
+
+/* Zone de recherche et filtres */
+.section-filtres {
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  flex-shrink: 0;
+}
+
+.groupe-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.libelle-champ {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.champ-saisie,
+.champ-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.champ-saisie::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.champ-saisie:focus-visible,
+.champ-select:focus-visible,
+.bouton:focus-visible,
+.element-lieu:focus-visible {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 2px;
+}
+
+.grille-selecteurs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* Barre de boutons d'actions */
+.barre-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.65rem;
+  padding-top: 0.15rem;
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.bouton:active {
+  transform: scale(0.98);
+}
+
+.bouton-principal {
+  background-color: var(--accent-emerald);
+  color: #05130e;
+}
+
+.bouton-principal:hover {
+  background-color: #20ffb1;
+}
+
+/* État actif du bouton Autour de moi */
+.bouton-principal[aria-pressed='true'] {
+  background-color: var(--accent-amber);
+  color: #161002;
+}
+
+.bouton-secondaire {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.bouton-secondaire:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--accent-emerald);
+}
+
+/* Messages d'information ou d'erreur (géolocalisation, fetch) */
+.message-etat {
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(255, 184, 0, 0.08);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.message-etat.erreur {
+  border-color: rgba(255, 92, 119, 0.45);
+  background-color: rgba(255, 92, 119, 0.1);
+}
+
+.message-etat.succes {
+  border-color: var(--border-subtle);
+  background-color: rgba(0, 245, 160, 0.08);
+}
+
+/* ==========================================================================
+   LISTE SYNCHRONISÉE DES RÉSULTATS
+   ========================================================================== */
+.section-resultats {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1rem 1.25rem;
+}
+
+.entete-liste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.titre-section {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.texte-mono-discret {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.liste-lieux {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Élément cliquable dans la liste : bouton pleine largeur sans carte imbriquée */
+.element-lieu {
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 0.95rem;
+  background-color: rgba(7, 11, 14, 0.55);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.element-lieu:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-subtle);
+}
+
+.element-lieu.est-selectionne {
+  background-color: var(--bg-surface-active);
+  border-color: var(--accent-emerald);
+}
+
+.lieu-nom {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+/* Métadonnées sobres sans pilules, séparées typographiquement */
+.lieu-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.lieu-categorie {
+  font-weight: 600;
+}
+
+.lieu-categorie-enseignement {
+  color: var(--accent-emerald);
+}
+
+.lieu-categorie-bibliotheque {
+  color: var(--accent-sky);
+}
+
+.lieu-categorie-sante {
+  color: var(--accent-coral);
+}
+
+.lieu-categorie-gare {
+  color: var(--accent-amber);
+}
+
+.lieu-coordonnees {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+/* État vide explicite lorsqu'aucun résultat ne correspond */
+.etat-vide {
+  margin-top: 1rem;
+  padding: 1.5rem 1rem;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.etat-vide[hidden],
+.message-etat[hidden] {
+  display: none;
+}
+
+.etat-vide-texte {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   CARTE INTERACTIVE LEAFLET (DROITE) ET TUILES OSM ASSOMBRIES
+   ========================================================================== */
+.zone-carte {
+  position: relative;
+  min-height: 420px;
+  height: 100%;
+  background-color: var(--bg-canvas);
+}
+
+.carte-leaflet {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-canvas);
+}
+
+/* Filtre CSS appliqué uniquement sur les tuiles OpenStreetMap pour le thème nocturne */
+.zone-carte .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(75%);
+}
+
+/* Adaptation des contrôles et popups Leaflet au thème sombre Cyber-Émeraude */
+.leaflet-control-zoom a {
+  background-color: #0d141a !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #132028 !important;
+  color: var(--accent-emerald) !important;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(7, 11, 14, 0.85) !important;
+  color: var(--text-secondary) !important;
+  font-size: 0.72rem !important;
+  padding: 2px 8px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--accent-emerald) !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: #0d151b !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--text-secondary) !important;
+}
+
+.popup-fiche {
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.popup-titre {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.popup-details {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.popup-coords {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-emerald);
+}
+
+/* Marqueur personnalisé dessiné en CSS pur */
+.marqueur-personnalise {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marqueur-point {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #070b0e;
+  box-shadow: 0 0 0 2px rgba(230, 237, 243, 0.25);
+  transition: transform var(--transition-fast);
+}
+
+.marqueur-point.est-actif {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 3px var(--accent-emerald);
+}
+
+.marqueur-enseignement {
+  background-color: var(--accent-emerald);
+}
+
+.marqueur-bibliotheque {
+  background-color: var(--accent-sky);
+}
+
+.marqueur-sante {
+  background-color: var(--accent-coral);
+}
+
+.marqueur-gare {
+  background-color: var(--accent-amber);
+}
+
+/* Légende compacte flottante en bas à gauche de la carte */
+.legende-carte {
+  position: absolute;
+  left: 1rem;
+  bottom: 1.5rem;
+  z-index: 400;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 0.5rem 0.85rem;
+  background-color: rgba(7, 11, 14, 0.88);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(8px);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+}
+
+.legende-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.legende-repere {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legende-enseignement {
+  background-color: var(--accent-emerald);
+}
+
+.legende-bibliotheque {
+  background-color: var(--accent-sky);
+}
+
+.legende-sante {
+  background-color: var(--accent-coral);
+}
+
+.legende-gare {
+  background-color: var(--accent-amber);
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE ET TABLETTE
+   ========================================================================== */
+@media (max-width: 960px) {
+  .espace-travail {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(400px, 55vh);
+    overflow: visible;
+  }
+
+  .panneau-lateral {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    order: 2;
+  }
+
+  .zone-carte {
+    order: 1;
+    min-height: 380px;
+  }
+
+  .liste-lieux {
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 560px) {
+  .entete-application {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .grille-selecteurs,
+  .barre-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .legende-carte {
+    left: 0.65rem;
+    bottom: 1.75rem;
+    gap: 0.55rem;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* Respect des préférences d'accessibilité pour la réduction d'animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- Encodage et adaptation responsive pour ordinateur et mobile -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Métadonnées de l'application -->
+    <title>Carte Interactive des Lieux Utiles à Abidjan</title>
+    <meta
+      name="description"
+      content="Projet L2 MIAGE (IUA) : carte interactive Leaflet des établissements d'enseignement, bibliothèques, centres de santé et gares à Cocody et Yopougon."
+    />
+    <meta property="og:title" content="Carte Interactive des Lieux Utiles à Abidjan" />
+    <meta
+      property="og:description"
+      content="Projet L2 MIAGE (IUA) : carte interactive Leaflet des établissements d'enseignement, bibliothèques, centres de santé et gares à Cocody et Yopougon."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Polices Google Fonts : Space Grotesk (titres), Plus Jakarta Sans (lecture), JetBrains Mono (coordonnées/compteurs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feuille de style officielle de Leaflet (v1.9.4) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+
+    <!-- Feuille de style personnalisée du projet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- En-tête compact : titre du projet et compteur global de lieux -->
+    <header class="entete-application">
+      <div class="entete-identite">
+        <h1 class="titre-principal">Abidjan Campus Map</h1>
+        <p class="sous-titre-academique">
+          L2 MIAGE · Institut Universitaire d'Abidjan · Cocody &amp; Yopougon
+        </p>
+      </div>
+
+      <div class="entete-compteur">
+        <span id="compteur-resultats" class="compteur-valeur">Chargement...</span>
+      </div>
+    </header>
+
+    <!-- Conteneur principal : panneau latéral à gauche, carte Leaflet à droite -->
+    <main class="espace-travail">
+      <!-- Panneau latéral gauche : recherche, filtres et liste synchronisée -->
+      <aside class="panneau-lateral" aria-label="Recherche et liste des lieux">
+        <!-- Zone du formulaire de recherche et des filtres combinés -->
+        <section class="section-filtres" aria-label="Filtres de recherche">
+          <div class="groupe-champ">
+            <label for="champ-recherche" class="libelle-champ">Rechercher un lieu</label>
+            <input
+              type="search"
+              id="champ-recherche"
+              class="champ-saisie"
+              placeholder="Ex : centre, CHU, IUA, gare..."
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Sélecteurs Commune et Catégorie côte à côte -->
+          <div class="grille-selecteurs">
+            <div class="groupe-champ">
+              <label for="filtre-commune" class="libelle-champ">Commune</label>
+              <select id="filtre-commune" class="champ-select">
+                <option value="">Toutes</option>
+                <option value="Cocody">Cocody</option>
+                <option value="Yopougon">Yopougon</option>
+              </select>
+            </div>
+
+            <div class="groupe-champ">
+              <label for="filtre-categorie" class="libelle-champ">Catégorie</label>
+              <select id="filtre-categorie" class="champ-select">
+                <option value="">Toutes</option>
+                <option value="Enseignement">Enseignement</option>
+                <option value="Bibliothèque">Bibliothèque</option>
+                <option value="Santé">Santé</option>
+                <option value="Gare">Gare</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Boutons d'action : géolocalisation (2 km) et réinitialisation -->
+          <div class="barre-actions">
+            <button
+              type="button"
+              id="btn-autour-de-moi"
+              class="bouton bouton-principal"
+              aria-pressed="false"
+            >
+              Autour de moi (2 km)
+            </button>
+            <button
+              type="button"
+              id="btn-reinitialiser"
+              class="bouton bouton-secondaire"
+            >
+              Réinitialiser
+            </button>
+          </div>
+
+          <!-- Zone d'information pour les messages d'état (géolocalisation, erreurs réseau) -->
+          <div
+            id="zone-message-etat"
+            class="message-etat"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+        </section>
+
+        <!-- Zone de la liste synchronisée avec les marqueurs visibles -->
+        <section class="section-resultats" aria-label="Liste des résultats">
+          <div class="entete-liste">
+            <h2 class="titre-section">Lieux affichés</h2>
+            <span id="sous-compteur-liste" class="texte-mono-discret">0 / 0</span>
+          </div>
+
+          <!-- Liste dynamique remplie via DOM sécurisé dans app.js -->
+          <ul id="liste-lieux" class="liste-lieux"></ul>
+
+          <!-- Message affiché lorsqu'aucun lieu ne correspond aux filtres ou en cas d'erreur -->
+          <div id="etat-vide" class="etat-vide" hidden>
+            <p id="texte-etat-vide" class="etat-vide-texte">
+              Aucun lieu ne correspond à votre recherche actuelle.
+            </p>
+            <button
+              type="button"
+              id="btn-reinitialiser-vide"
+              class="bouton bouton-secondaire"
+            >
+              Afficher tous les lieux
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Zone droite : conteneur de la carte interactive Leaflet -->
+      <section class="zone-carte" aria-label="Carte interactive d'Abidjan">
+        <div id="carte" class="carte-leaflet"></div>
+
+        <!-- Légende compacte des couleurs de marqueurs par catégorie -->
+        <div class="legende-carte" aria-label="Légende des catégories">
+          <span class="legende-item">
+            <span class="legende-repere legende-enseignement" aria-hidden="true"></span>
+            Enseignement
+          </span>
+          <span class="legende-item">
+            <span class="legende-repere legende-bibliotheque" aria-hidden="true"></span>
+            Bibliothèque
+          </span>
+          <span class="legende-item">
+            <span class="legende-repere legende-sante" aria-hidden="true"></span>
+            Santé
+          </span>
+          <span class="legende-item">
+            <span class="legende-repere legende-gare" aria-hidden="true"></span>
+            Gare
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bibliothèque JavaScript Leaflet (v1.9.4) chargée avant app.js -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+
+    <!-- Script principal de l'application (Exercice 1) -->
+    <script src="app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,392 @@
+[
+  {
+    "id": 1,
+    "theme": "Algorithmique",
+    "enonce": "Quelle est la complexité temporelle dans le pire des cas d'une recherche dichotomique dans un tableau trié de n éléments ?",
+    "propositions": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "bonneReponse": 1,
+    "explication": "La recherche dichotomique divise l'intervalle de recherche par 2 à chaque étape, ce qui donne une complexité logarithmique O(log n)."
+  },
+  {
+    "id": 2,
+    "theme": "Algorithmique",
+    "enonce": "Quel principe caractérise le fonctionnement d'une pile (Stack) en algorithmique ?",
+    "propositions": [
+      "FIFO (First In, First Out)",
+      "LIFO (Last In, First Out)",
+      "Accès aléatoire par indice",
+      "Priorité décroissante automatique"
+    ],
+    "bonneReponse": 1,
+    "explication": "Une pile suit le principe LIFO : le dernier élément empilé est toujours le premier à être dépilé."
+  },
+  {
+    "id": 3,
+    "theme": "Algorithmique",
+    "enonce": "Parmi les algorithmes de tri suivants, lequel garantit une complexité temporelle O(n log n) même dans le pire des cas ?",
+    "propositions": [
+      "Le tri à bulles (Bubble Sort)",
+      "Le tri par insertion (Insertion Sort)",
+      "Le tri fusion (Merge Sort)",
+      "Le tri rapide (Quick Sort) sans choix aléatoire du pivot"
+    ],
+    "bonneReponse": 2,
+    "explication": "Le tri fusion divise systématiquement le tableau en deux moitiés égales et fusionne en O(n), garantissant O(n log n) dans tous les cas."
+  },
+  {
+    "id": 4,
+    "theme": "Algorithmique",
+    "enonce": "Dans une fonction récursive, quel élément est indispensable pour éviter une boucle infinie (débordement de pile) ?",
+    "propositions": [
+      "Une boucle while imbriquée",
+      "Un cas de base (condition d'arrêt)",
+      "Une variable globale statique",
+      "Un tableau dynamique de taille fixe"
+    ],
+    "bonneReponse": 1,
+    "explication": "Le cas de base définit la condition pour laquelle la fonction retourne un résultat directement sans s'appeler elle-même."
+  },
+  {
+    "id": 5,
+    "theme": "Algorithmique",
+    "enonce": "Quel parcours d'un arbre binaire de recherche (ABR) permet d'obtenir ses clés triées par ordre croissant ?",
+    "propositions": [
+      "Le parcours préfixe (Pré-ordre)",
+      "Le parcours infixe (In-ordre)",
+      "Le parcours suffixe (Post-ordre)",
+      "Le parcours en largeur uniquement"
+    ],
+    "bonneReponse": 1,
+    "explication": "Le parcours infixe visite le sous-arbre gauche, puis la racine, puis le sous-arbre droit, produisant les valeurs dans l'ordre croissant."
+  },
+  {
+    "id": 6,
+    "theme": "Algorithmique",
+    "enonce": "Quelle structure de données est utilisée pour implémenter un parcours en largeur (BFS) sur un graphe ?",
+    "propositions": [
+      "Une file (Queue)",
+      "Une pile (Stack)",
+      "Un tas binaire (Heap)",
+      "Une matrice de hachage"
+    ],
+    "bonneReponse": 0,
+    "explication": "Le parcours en largeur explore les sommets niveau par niveau grâce à une file (FIFO) qui conserve l'ordre de découverte."
+  },
+  {
+    "id": 7,
+    "theme": "Algorithmique",
+    "enonce": "Quelle est la complexité temporelle moyenne d'une recherche d'élément dans une table de hachage bien dimensionnée ?",
+    "propositions": [
+      "O(n)",
+      "O(log n)",
+      "O(1)",
+      "O(n²)"
+    ],
+    "bonneReponse": 2,
+    "explication": "Grâce à la fonction de hachage qui calcule directement l'indice de stockage, l'accès moyen dans une table de hachage est en temps constant O(1)."
+  },
+  {
+    "id": 8,
+    "theme": "Algorithmique",
+    "enonce": "Dans une liste simplement chaînée de n éléments (avec un pointeur uniquement sur la tête), quelle est la complexité pour insérer un élément au tout début ?",
+    "propositions": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "bonneReponse": 0,
+    "explication": "L'insertion en tête consiste uniquement à créer un nouveau nœud et à modifier deux pointeurs, indépendamment de la taille de la liste : O(1)."
+  },
+  {
+    "id": 9,
+    "theme": "Algorithmique",
+    "enonce": "Quelle approche algorithmique consiste à mémoriser les résultats des sous-problèmes déjà calculés pour éviter de les recalculer ?",
+    "propositions": [
+      "L'algorithme glouton",
+      "La programmation dynamique",
+      "Le retour sur trace naïf (Backtracking)",
+      "La force brute"
+    ],
+    "bonneReponse": 1,
+    "explication": "La programmation dynamique résout chaque sous-problème une seule fois et stocke son résultat (mémoïsation ou approche ascendante)."
+  },
+  {
+    "id": 10,
+    "theme": "Algorithmique",
+    "enonce": "Quelle est la complexité dans le pire des cas de l'algorithme de tri par sélection sur un tableau de taille n ?",
+    "propositions": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(2^n)"
+    ],
+    "bonneReponse": 2,
+    "explication": "Le tri par sélection utilise deux boucles imbriquées parcourant le reste du tableau pour trouver le minimum, soit environ n(n-1)/2 comparaisons : O(n²)."
+  },
+  {
+    "id": 11,
+    "theme": "Algorithmique",
+    "enonce": "À quoi sert l'algorithme de Dijkstra en théorie des graphes ?",
+    "propositions": [
+      "Trouver le plus court chemin dans un graphe à poids positifs ou nuls",
+      "Trier topologiquement un graphe orienté quelconque avec cycles",
+      "Compter le nombre de feuilles d'un arbre binaire",
+      "Compresser une chaîne de caractères sans perte"
+    ],
+    "bonneReponse": 0,
+    "explication": "L'algorithme de Dijkstra calcule les plus courts chemins depuis un sommet source vers tous les autres sommets lorsque les poids des arêtes sont positifs ou nuls."
+  },
+  {
+    "id": 12,
+    "theme": "Algorithmique",
+    "enonce": "Un tableau contient n = 1024 éléments triés. Combien de comparaisons au maximum effectue une recherche dichotomique ?",
+    "propositions": [
+      "1024 comparaisons",
+      "512 comparaisons",
+      "Environ 10 à 11 comparaisons",
+      "100 comparaisons"
+    ],
+    "bonneReponse": 2,
+    "explication": "Comme log₂(1024) = 10, la recherche dichotomique réduit l'intervalle à 1 élément en au plus 10 à 11 étapes."
+  },
+  {
+    "id": 13,
+    "theme": "Algorithmique",
+    "enonce": "Que signifie qu'un algorithme de tri est « stable » ?",
+    "propositions": [
+      "Il ne plante jamais quel que soit le système d'exploitation",
+      "Il conserve l'ordre relatif initial des éléments ayant des clés égales",
+      "Il utilise une quantité de mémoire strictement nulle",
+      "Son temps d'exécution est identique pour toutes les entrées"
+    ],
+    "bonneReponse": 1,
+    "explication": "Un tri stable préserve l'ordre d'apparition d'origine entre deux éléments qui possèdent la même valeur de clé."
+  },
+  {
+    "id": 14,
+    "theme": "Algorithmique",
+    "enonce": "L'algorithme de mélange de Fisher-Yates permet de mélanger un tableau de n éléments sans doublon avec quelle complexité temporelle ?",
+    "propositions": [
+      "O(n²)",
+      "O(n log n)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "bonneReponse": 2,
+    "explication": "Fisher-Yates parcourt le tableau une seule fois de la fin vers le début en effectuant un échange aléatoire à chaque itération, soit une complexité linéaire O(n)."
+  },
+  {
+    "id": 15,
+    "theme": "Algorithmique",
+    "enonce": "Dans l'analyse asymptotique, que représente la notation Grand O, notée O(f(n)) ?",
+    "propositions": [
+      "Une borne inférieure stricte du temps d'exécution",
+      "Une borne supérieure asymptotique de la croissance du coût",
+      "Le temps exact en millisecondes sur un processeur donné",
+      "Le nombre exact de lignes de code du programme"
+    ],
+    "bonneReponse": 1,
+    "explication": "La notation O(f(n)) décrit une borne supérieure asymptotique qui exprime comment le coût de l'algorithme croît au pire en fonction de la taille n de l'entrée."
+  },
+  {
+    "id": 16,
+    "theme": "Réseaux informatiques",
+    "enonce": "À quoi sert principalement le protocole DNS (Domain Name System) sur un réseau IP ?",
+    "propositions": [
+      "Chiffrer automatiquement les mots de passe des navigateurs",
+      "Traduire des noms de domaine lisibles en adresses IP numériques",
+      "Attribuer dynamiquement des adresses MAC aux cartes réseau",
+      "Mesurer le débit montant d'une connexion fibre optique"
+    ],
+    "bonneReponse": 1,
+    "explication": "Le DNS joue le rôle d'annuaire d'Internet en associant un nom de domaine (ex. iua.ci) à l'adresse IP correspondante."
+  },
+  {
+    "id": 17,
+    "theme": "Réseaux informatiques",
+    "enonce": "À quelle couche du modèle OSI appartient le protocole IP (Internet Protocol) ?",
+    "propositions": [
+      "Couche 2 — Liaison de données",
+      "Couche 3 — Réseau",
+      "Couche 4 — Transport",
+      "Couche 7 — Application"
+    ],
+    "bonneReponse": 1,
+    "explication": "IP gère l'adressage logique et l'acheminement (routage) des paquets entre réseaux, ce qui relève de la couche 3 (Réseau) du modèle OSI."
+  },
+  {
+    "id": 18,
+    "theme": "Réseaux informatiques",
+    "enonce": "Quelle est la principale différence entre les protocoles de transport TCP et UDP ?",
+    "propositions": [
+      "TCP est orienté connexion et fiable, tandis qu'UDP est sans connexion et plus léger",
+      "UDP garantit la réémission des paquets perdus, contrairement à TCP",
+      "TCP fonctionne uniquement sur le Wi-Fi et UDP uniquement sur câble Ethernet",
+      "UDP chiffre toutes les données alors que TCP les envoie en texte brut"
+    ],
+    "bonneReponse": 0,
+    "explication": "TCP établit une connexion (poignée de main en 3 étapes), contrôle le flux et retransmet les segments perdus, alors qu'UDP privilégie la rapidité sans garantie de livraison."
+  },
+  {
+    "id": 19,
+    "theme": "Réseaux informatiques",
+    "enonce": "Quel protocole permet à un poste client d'obtenir automatiquement une adresse IP, un masque et une passerelle par défaut au démarrage ?",
+    "propositions": [
+      "ARP",
+      "DHCP",
+      "SMTP",
+      "SSH"
+    ],
+    "bonneReponse": 1,
+    "explication": "DHCP (Dynamic Host Configuration Protocol) automatise la configuration réseau (adresse IP, masque, passerelle, DNS) d'un hôte."
+  },
+  {
+    "id": 20,
+    "theme": "Réseaux informatiques",
+    "enonce": "Quel est le rôle du protocole ARP (Address Resolution Protocol) dans un réseau local Ethernet ?",
+    "propositions": [
+      "Résoudre une adresse IPv4 connue en son adresse physique MAC correspondante",
+      "Attribuer un nom d'hôte NetBIOS à un serveur Linux",
+      "Compresser les en-têtes HTTP avant l'envoi",
+      "Bloquer les requêtes entrantes sur le port 22"
+    ],
+    "bonneReponse": 0,
+    "explication": "ARP diffuse une requête sur le réseau local pour découvrir l'adresse MAC associée à une adresse IPv4 donnée."
+  },
+  {
+    "id": 21,
+    "theme": "Réseaux informatiques",
+    "enonce": "Sur un sous-réseau IPv4 utilisant le masque /24 (255.255.255.0), combien d'adresses IP sont utilisables pour des hôtes ?",
+    "propositions": [
+      "256 adresses",
+      "255 adresses",
+      "254 adresses",
+      "128 adresses"
+    ],
+    "bonneReponse": 2,
+    "explication": "Un réseau /24 possède 2⁸ = 256 adresses au total, mais il faut soustraire l'adresse réseau (.0) et l'adresse de diffusion broadcast (.255), soit 254 hôtes utilisables."
+  },
+  {
+    "id": 22,
+    "theme": "Réseaux informatiques",
+    "enonce": "Quel numéro de port TCP est utilisé par défaut pour le protocole HTTPS (HTTP sécurisé par TLS) ?",
+    "propositions": [
+      "21",
+      "80",
+      "443",
+      "3306"
+    ],
+    "bonneReponse": 2,
+    "explication": "HTTPS écoute par défaut sur le port TCP 443, alors que HTTP non chiffré utilise le port 80."
+  },
+  {
+    "id": 23,
+    "theme": "Réseaux informatiques",
+    "enonce": "Quel équipement réseau fonctionne principalement en couche 2 (Liaison) en apprenant les adresses MAC dans une table de commutation ?",
+    "propositions": [
+      "Un commutateur (Switch)",
+      "Un répéteur passif (Hub)",
+      "Un modem analogique",
+      "Un serveur DNS récursif"
+    ],
+    "bonneReponse": 0,
+    "explication": "Le commutateur (switch) analyse les adresses MAC source et destination des trames pour ne transférer les données que vers le port concerné."
+  },
+  {
+    "id": 24,
+    "theme": "Réseaux informatiques",
+    "enonce": "Quelle plage d'adresses IPv4 est réservée aux réseaux privés selon la norme RFC 1918 ?",
+    "propositions": [
+      "8.8.8.0/24",
+      "192.168.0.0/16",
+      "172.32.0.0/16",
+      "128.0.0.0/8"
+    ],
+    "bonneReponse": 1,
+    "explication": "Les trois plages privées RFC 1918 sont 10.0.0.0/8, 172.16.0.0/12 (jusqu'à 172.31.255.255) et 192.168.0.0/16."
+  },
+  {
+    "id": 25,
+    "theme": "Réseaux informatiques",
+    "enonce": "Quel protocole est utilisé par la commande « ping » pour tester l'accessibilité d'un hôte sur un réseau IP ?",
+    "propositions": [
+      "ICMP (Echo Request / Echo Reply)",
+      "FTP (File Transfer Protocol)",
+      "SNMP (Simple Network Management Protocol)",
+      "BGP (Border Gateway Protocol)"
+    ],
+    "bonneReponse": 0,
+    "explication": "La commande ping envoie des paquets ICMP Echo Request et attend les réponses Echo Reply pour vérifier la connectivité et mesurer le temps aller-retour (RTT)."
+  },
+  {
+    "id": 26,
+    "theme": "Réseaux informatiques",
+    "enonce": "Dans un routeur domestique ou d'entreprise, à quoi sert le mécanisme NAT (Network Address Translation) ?",
+    "propositions": [
+      "Traduire des adresses IP privées locales en une ou plusieurs adresses IP publiques pour accéder à Internet",
+      "Augmenter physiquement la fréquence du signal Wi-Fi 5 GHz",
+      "Remplacer les câbles Ethernet par des adresses IPv6",
+      "Sauvegarder automatiquement les requêtes SQL sur le réseau"
+    ],
+    "bonneReponse": 0,
+    "explication": "Le NAT réécrit les adresses IP (et souvent les ports avec PAT) entre le réseau privé interne et le réseau public Internet."
+  },
+  {
+    "id": 27,
+    "theme": "Réseaux informatiques",
+    "enonce": "Dans l'ordre d'encapsulation descendant du modèle TCP/IP (de l'application vers le câble), quelle est la séquence correcte des unités de données ?",
+    "propositions": [
+      "Trame -> Paquet -> Segment -> Données",
+      "Données -> Segment -> Paquet -> Trame",
+      "Paquet -> Données -> Trame -> Segment",
+      "Segment -> Trame -> Données -> Paquet"
+    ],
+    "bonneReponse": 1,
+    "explication": "Les données applicatives sont encapsulées en segments (Transport), puis en paquets (Réseau), puis en trames (Liaison) avant d'être émises en bits."
+  },
+  {
+    "id": 28,
+    "theme": "Réseaux informatiques",
+    "enonce": "Quelle est la longueur totale d'une adresse IPv6 standard exprimée en bits ?",
+    "propositions": [
+      "32 bits",
+      "48 bits",
+      "64 bits",
+      "128 bits"
+    ],
+    "bonneReponse": 3,
+    "explication": "IPv6 utilise des adresses de 128 bits (notées en 8 groupes hexadécimaux de 16 bits), contre 32 bits pour IPv4."
+  },
+  {
+    "id": 29,
+    "theme": "Réseaux informatiques",
+    "enonce": "Quel est l'intérêt principal de configurer des VLAN (Virtual Local Area Networks) sur un commutateur ?",
+    "propositions": [
+      "Segmenter logiquement un réseau physique en plusieurs domaines de diffusion isolés",
+      "Doubler la tension électrique des ports Ethernet",
+      "Supprimer la nécessité d'avoir des adresses IP sur les serveurs",
+      "Convertir automatiquement les adresses MAC en noms DNS"
+    ],
+    "bonneReponse": 0,
+    "explication": "Les VLAN permettent de séparer logiquement les flux (ex. administration, étudiants, serveurs) sur une même infrastructure physique tout en limitant les domaines de broadcast."
+  },
+  {
+    "id": 30,
+    "theme": "Réseaux informatiques",
+    "enonce": "Que désigne la « latence » (ou RTT) dans l'analyse de performance d'un réseau ?",
+    "propositions": [
+      "La quantité maximale de données pouvant passer par seconde (en Mbps)",
+      "Le délai temporel mis par un paquet pour voyager de la source à la destination (ou aller-retour)",
+      "Le nombre total d'ordinateurs branchés sur un routeur",
+      "Le pourcentage de mémoire vive libre sur le serveur"
+    ],
+    "bonneReponse": 1,
+    "explication": "La latence mesure le temps de transit (en millisecondes), à ne pas confondre avec la bande passante qui mesure le volume de données par seconde."
+  }
+]

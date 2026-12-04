@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "nom": "Institut Universitaire d'Abidjan (IUA)",
+    "categorie": "Enseignement",
+    "commune": "Cocody",
+    "latitude": 5.38081,
+    "longitude": -3.98881
+  },
+  {
+    "id": 2,
+    "nom": "Université Félix Houphouët-Boigny",
+    "categorie": "Enseignement",
+    "commune": "Cocody",
+    "latitude": 5.34252,
+    "longitude": -3.98739
+  },
+  {
+    "id": 3,
+    "nom": "Bibliothèque Centrale de l'UFHB",
+    "categorie": "Bibliothèque",
+    "commune": "Cocody",
+    "latitude": 5.351,
+    "longitude": -3.984
+  },
+  {
+    "id": 4,
+    "nom": "Bibliothèque du Lycée Technique d'Abidjan",
+    "categorie": "Bibliothèque",
+    "commune": "Cocody",
+    "latitude": 5.35161,
+    "longitude": -4.00941
+  },
+  {
+    "id": 5,
+    "nom": "CHU de Cocody",
+    "categorie": "Santé",
+    "commune": "Cocody",
+    "latitude": 5.34647,
+    "longitude": -3.99467
+  },
+  {
+    "id": 6,
+    "nom": "Gare Campus Cocody (Saint-Jean)",
+    "categorie": "Gare",
+    "commune": "Cocody",
+    "latitude": 5.3461,
+    "longitude": -3.99307
+  },
+  {
+    "id": 7,
+    "nom": "Lycée Technique de Yopougon",
+    "categorie": "Enseignement",
+    "commune": "Yopougon",
+    "latitude": 5.35713,
+    "longitude": -4.08207
+  },
+  {
+    "id": 8,
+    "nom": "Lycée Municipal Pierre Gadié",
+    "categorie": "Enseignement",
+    "commune": "Yopougon",
+    "latitude": 5.3265,
+    "longitude": -4.07256
+  },
+  {
+    "id": 9,
+    "nom": "Bibliothèque Municipale de Yopougon",
+    "categorie": "Bibliothèque",
+    "commune": "Yopougon",
+    "latitude": 5.3437,
+    "longitude": -4.0607
+  },
+  {
+    "id": 10,
+    "nom": "Centre de Santé Urbain de Yopougon Attié",
+    "categorie": "Santé",
+    "commune": "Yopougon",
+    "latitude": 5.34144,
+    "longitude": -4.08005
+  },
+  {
+    "id": 11,
+    "nom": "CHU de Yopougon",
+    "categorie": "Santé",
+    "commune": "Yopougon",
+    "latitude": 5.35842,
+    "longitude": -4.08984
+  },
+  {
+    "id": 12,
+    "nom": "Gare de Yopougon Siporex (Gabriel Gare)",
+    "categorie": "Gare",
+    "commune": "Yopougon",
+    "latitude": 5.3561,
+    "longitude": -4.07136
+  }
+]

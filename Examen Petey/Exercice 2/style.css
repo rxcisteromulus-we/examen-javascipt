@@ -1,0 +1,1119 @@
+/* ==========================================================================
+   FEUILLE DE STYLE : CYBER-ÉMERAUDE / ABIDJAN NOCTURNE
+   Projet QCM Interactif Licence 2 MIAGE - Institut Universitaire d'Abidjan
+   ========================================================================== */
+
+/* 1. VARIABLES CSS (PALETTE, TYPOGRAPHIE ET RAYONS) */
+:root {
+  --fond-principal: #070b0e;
+  --panneau-surface: rgba(12, 19, 25, 0.86);
+  --panneau-surface-clair: rgba(18, 28, 36, 0.92);
+  --bordure-emeraude: rgba(0, 245, 160, 0.22);
+  --bordure-emeraude-forte: rgba(0, 245, 160, 0.55);
+  --bordure-subtile: rgba(230, 237, 243, 0.1);
+
+  --accent-emeraude: #00f5a0;
+  --accent-emeraude-fond: rgba(0, 245, 160, 0.12);
+  --accent-ambre: #ffb800;
+  --accent-ambre-fond: rgba(255, 184, 0, 0.12);
+  --erreur-corail: #ff5c77;
+  --erreur-corail-fond: rgba(255, 92, 119, 0.12);
+
+  --texte-principal: #e6edf3;
+  --texte-secondaire: #8b949e;
+  --texte-sur-accent: #04140d;
+
+  --police-titre: "Space Grotesk", sans-serif;
+  --police-corps: "Plus Jakarta Sans", sans-serif;
+  --police-mono: "JetBrains Mono", monospace;
+
+  --rayon-panneau: 14px;
+  --rayon-element: 10px;
+  --transition-rapide: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 2. RÉINITIALISATION ET BASE */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Force le masquage des éléments portant l'attribut HTML hidden */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--fond-principal);
+  color: var(--texte-principal);
+  font-family: var(--police-corps);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Halo discret en arrière-plan pour donner de la profondeur sans surcharger la lecture */
+.arriere-plan-halo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(0, 245, 160, 0.07), transparent 42%),
+    radial-gradient(circle at 85% 82%, rgba(255, 184, 0, 0.04), transparent 38%);
+}
+
+/* Classe utilitaire pour les lecteurs d'écran uniquement */
+.lecteur-ecran-seul {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Conteneur central responsive */
+.conteneur {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Styles de focus visibles pour l'accessibilité clavier */
+:focus-visible {
+  outline: 2px solid var(--accent-emeraude);
+  outline-offset: 2px;
+}
+
+/* 3. EN-TÊTE ET PIED DE PAGE */
+.entete-principale {
+  border-bottom: 1px solid var(--bordure-subtile);
+  background: rgba(7, 11, 14, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.entete-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+}
+
+.marque-titre {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--texte-principal);
+  white-space: nowrap;
+}
+
+.entete-contexte {
+  font-family: var(--police-mono);
+  font-size: 0.82rem;
+  color: var(--texte-secondaire);
+  white-space: nowrap;
+}
+
+.zone-principale {
+  flex: 1;
+  padding-top: 36px;
+  padding-bottom: 48px;
+}
+
+.pied-page {
+  border-top: 1px solid var(--bordure-subtile);
+  padding: 20px 0;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.pied-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--texte-secondaire);
+}
+
+/* 4. PANNEAUX PRINCIPAUX ET TYPOGRAPHIE */
+.panneau {
+  background: var(--panneau-surface);
+  border: 1px solid var(--bordure-emeraude);
+  border-radius: var(--rayon-panneau);
+  padding: 32px;
+  backdrop-filter: blur(12px);
+}
+
+.ecran {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: apparition-ecran 200ms ease-out;
+}
+
+@keyframes apparition-ecran {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  margin: 0;
+  color: var(--texte-principal);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sur-titre {
+  margin: 0 0 8px 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-emeraude);
+}
+
+.sous-titre {
+  margin: 12px 0 0 0;
+  color: var(--texte-secondaire);
+  max-width: 66ch;
+}
+
+.texte-secondaire {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--texte-secondaire);
+}
+
+/* 5. BANDEAU D'ERREUR DE CHARGEMENT (FETCH) */
+.panneau-erreur {
+  margin-bottom: 24px;
+  border-color: rgba(255, 92, 119, 0.5);
+  background: rgba(36, 14, 20, 0.9);
+}
+
+.erreur-entete {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.erreur-entete h2 {
+  font-size: 1.1rem;
+  color: #ffd5dc;
+}
+
+.icone-alerte {
+  color: var(--erreur-corail);
+  flex-shrink: 0;
+}
+
+.erreur-texte {
+  margin: 0;
+  color: #f4c7cf;
+  font-size: 0.94rem;
+}
+
+/* 6. ÉCRAN 1 : CARTES DE THÈME ET HISTORIQUE */
+.hero-intro {
+  margin-bottom: 28px;
+}
+
+.grille-themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.carte-theme {
+  appearance: none;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  background: rgba(8, 13, 17, 0.72);
+  border: 1px solid var(--bordure-subtile);
+  border-radius: var(--rayon-element);
+  padding: 22px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    border-color var(--transition-rapide),
+    background-color var(--transition-rapide),
+    transform var(--transition-rapide);
+}
+
+.carte-theme:hover {
+  border-color: var(--bordure-emeraude-forte);
+  background: var(--panneau-surface-clair);
+  transform: translateY(-2px);
+}
+
+.carte-theme.est-selectionnee {
+  border-color: var(--accent-emeraude);
+  background: rgba(0, 245, 160, 0.08);
+  box-shadow: 0 0 0 1px var(--accent-emeraude);
+}
+
+.carte-theme-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.carte-theme-index {
+  font-family: var(--police-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-emeraude);
+  font-variant-numeric: tabular-nums;
+}
+
+.carte-theme-etat {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--texte-secondaire);
+}
+
+.carte-theme.est-selectionnee .carte-theme-etat {
+  color: var(--accent-emeraude);
+}
+
+.carte-theme-titre {
+  font-size: 1.2rem;
+}
+
+.carte-theme-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--texte-secondaire);
+  line-height: 1.5;
+}
+
+.carte-theme-meta {
+  margin: 4px 0 0 0;
+  font-family: var(--police-mono);
+  font-size: 0.8rem;
+  color: var(--texte-secondaire);
+  font-variant-numeric: tabular-nums;
+}
+
+.barre-action-accueil {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bordure-subtile);
+}
+
+/* Historique */
+.historique-entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.historique-vide {
+  margin: 0;
+  padding: 18px 0 4px 0;
+  color: var(--texte-secondaire);
+  font-size: 0.93rem;
+}
+
+.tableau-enveloppe {
+  overflow-x: auto;
+}
+
+.tableau-historique {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.tableau-historique th,
+.tableau-historique td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--bordure-subtile);
+}
+
+.tableau-historique th {
+  font-family: var(--police-titre);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--texte-secondaire);
+}
+
+.tableau-historique tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tableau-historique td:first-child {
+  font-family: var(--police-mono);
+  font-size: 0.84rem;
+  color: var(--texte-secondaire);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.col-score,
+.cellule-score {
+  text-align: right !important;
+  font-family: var(--police-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.score-haut {
+  color: var(--accent-emeraude);
+}
+
+.score-moyen {
+  color: var(--accent-ambre);
+}
+
+.score-faible {
+  color: var(--erreur-corail);
+}
+
+/* 7. BOUTONS */
+.bouton {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--rayon-element);
+  padding: 11px 22px;
+  min-height: 44px;
+  font-family: var(--police-corps);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    background-color var(--transition-rapide),
+    border-color var(--transition-rapide),
+    color var(--transition-rapide),
+    transform var(--transition-rapide),
+    opacity var(--transition-rapide);
+}
+
+.bouton:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.bouton:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.bouton-petit {
+  padding: 8px 16px;
+  min-height: 38px;
+  font-size: 0.85rem;
+}
+
+.bouton-primaire {
+  background-color: var(--accent-emeraude);
+  color: var(--texte-sur-accent);
+}
+
+.bouton-primaire:hover:not(:disabled) {
+  background-color: #2bffb6;
+}
+
+.bouton-secondaire {
+  background-color: rgba(230, 237, 243, 0.04);
+  border-color: var(--bordure-subtile);
+  color: var(--texte-principal);
+}
+
+.bouton-secondaire:hover:not(:disabled) {
+  border-color: var(--bordure-emeraude-forte);
+  background-color: rgba(0, 245, 160, 0.07);
+}
+
+.bouton-avertissement {
+  background-color: var(--accent-ambre);
+  color: #161002;
+}
+
+.bouton-avertissement:hover:not(:disabled) {
+  background-color: #ffc83b;
+}
+
+/* 8. ÉCRAN 2 : QUESTIONNAIRE, PROGRESSION, PUCES ET BOUTONS RADIO */
+.progression-entete {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--bordure-subtile);
+}
+
+.progression-metadonnees {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+}
+
+.theme-actif-texte {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  color: var(--accent-emeraude);
+}
+
+.separateur-meta {
+  color: var(--texte-secondaire);
+}
+
+.texte-progression {
+  font-family: var(--police-mono);
+  font-size: 0.88rem;
+  color: var(--texte-principal);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barre de progression linéaire */
+.barre-progression-piste {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(230, 237, 243, 0.09);
+  overflow: hidden;
+}
+
+.barre-progression-remplissage {
+  height: 100%;
+  width: 10%;
+  background: var(--accent-emeraude);
+  border-radius: 999px;
+  transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Repères rapides cliquables 1 à 10 */
+.grille-puces {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.puce-question {
+  appearance: none;
+  font-family: var(--police-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--bordure-subtile);
+  background: rgba(8, 13, 17, 0.7);
+  color: var(--texte-secondaire);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-rapide),
+    background-color var(--transition-rapide),
+    color var(--transition-rapide);
+}
+
+.puce-question:hover {
+  border-color: var(--bordure-emeraude-forte);
+  color: var(--texte-principal);
+}
+
+.puce-question.est-repondue {
+  background: var(--accent-emeraude-fond);
+  border-color: rgba(0, 245, 160, 0.35);
+  color: var(--accent-emeraude);
+}
+
+.puce-question.est-courante {
+  border-color: var(--accent-emeraude);
+  box-shadow: 0 0 0 1px var(--accent-emeraude);
+  color: var(--texte-principal);
+  background: rgba(0, 245, 160, 0.22);
+}
+
+/* Zone de la question active */
+.zone-question {
+  padding: 26px 0;
+}
+
+.numero-question-etiquette {
+  margin: 0 0 8px 0;
+  font-family: var(--police-mono);
+  font-size: 0.84rem;
+  color: var(--texte-secondaire);
+  font-variant-numeric: tabular-nums;
+}
+
+.enonce-question {
+  font-size: clamp(1.2rem, 2.2vw, 1.48rem);
+  font-weight: 600;
+  line-height: 1.38;
+  margin-bottom: 24px;
+}
+
+.fieldset-propositions {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.liste-propositions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Style des propositions avec véritables <input type="radio"> */
+.proposition-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  min-height: 54px;
+  border-radius: var(--rayon-element);
+  border: 1px solid var(--bordure-subtile);
+  background: rgba(8, 13, 17, 0.72);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-rapide),
+    background-color var(--transition-rapide);
+}
+
+.proposition-item:hover {
+  border-color: var(--bordure-emeraude-forte);
+  background: var(--panneau-surface-clair);
+}
+
+/* Radio natif masqué visuellement mais toujours actif au clavier et lecteur d'écran */
+.proposition-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+/* Cercle radio personnalisé */
+.proposition-cercle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--texte-secondaire);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-rapide);
+}
+
+.proposition-cercle::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-emeraude);
+  transform: scale(0);
+  transition: transform var(--transition-rapide);
+}
+
+.proposition-lettre {
+  font-family: var(--police-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--texte-secondaire);
+  flex-shrink: 0;
+}
+
+.proposition-texte {
+  color: var(--texte-principal);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+/* État focus clavier sur l'input radio */
+.proposition-item:has(.proposition-radio:focus-visible) {
+  outline: 2px solid var(--accent-emeraude);
+  outline-offset: 2px;
+}
+
+/* État sélectionné quand le bouton radio est coché */
+.proposition-item:has(.proposition-radio:checked),
+.proposition-item.est-cochee {
+  border-color: var(--accent-emeraude);
+  background: rgba(0, 245, 160, 0.09);
+  box-shadow: 0 0 0 1px var(--accent-emeraude);
+}
+
+.proposition-item:has(.proposition-radio:checked) .proposition-cercle,
+.proposition-item.est-cochee .proposition-cercle {
+  border-color: var(--accent-emeraude);
+}
+
+.proposition-item:has(.proposition-radio:checked) .proposition-cercle::after,
+.proposition-item.est-cochee .proposition-cercle::after {
+  transform: scale(1);
+}
+
+.proposition-item:has(.proposition-radio:checked) .proposition-lettre,
+.proposition-item.est-cochee .proposition-lettre {
+  color: var(--accent-emeraude);
+}
+
+.navigation-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--bordure-subtile);
+}
+
+.navigation-gauche {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 9. MODALE DE CONFIRMATION */
+.modale-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(4, 7, 10, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modale-boite {
+  width: 100%;
+  max-width: 480px;
+  background: #0d151c;
+  border: 1px solid rgba(255, 184, 0, 0.45);
+  border-radius: var(--rayon-panneau);
+  padding: 28px;
+}
+
+.modale-entete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.icone-ambre {
+  color: var(--accent-ambre);
+  flex-shrink: 0;
+}
+
+.modale-message {
+  margin: 0 0 24px 0;
+  color: var(--texte-secondaire);
+  line-height: 1.55;
+}
+
+.modale-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 10. ÉCRAN 3 : RÉSULTAT ET CORRIGÉ DÉTAILLÉ */
+.synthese-entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--bordure-subtile);
+}
+
+.bloc-score {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.score-valeur {
+  display: block;
+  font-family: var(--police-mono);
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-emeraude);
+}
+
+.score-appreciation {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texte-secondaire);
+}
+
+.grille-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--bordure-subtile);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--texte-secondaire);
+}
+
+.stat-chiffre {
+  font-family: var(--police-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-succes {
+  color: var(--accent-emeraude);
+}
+
+.stat-erreur {
+  color: var(--accent-ambre);
+}
+
+.resultat-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 22px;
+  flex-wrap: wrap;
+}
+
+/* Entête du corrigé et contrôle segmenté de filtre */
+.corrige-entete {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.barre-filtre {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(7, 11, 14, 0.78);
+  border: 1px solid var(--bordure-subtile);
+  border-radius: var(--rayon-element);
+}
+
+.bouton-filtre {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--texte-secondaire);
+  font-family: var(--police-corps);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-rapide),
+    color var(--transition-rapide);
+}
+
+.bouton-filtre:hover {
+  color: var(--texte-principal);
+}
+
+.bouton-filtre.est-actif {
+  background: var(--accent-emeraude-fond);
+  color: var(--accent-emeraude);
+}
+
+/* Liste des éléments du corrigé */
+.liste-corrige {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.corrige-item {
+  padding: 20px;
+  border-radius: var(--rayon-element);
+  border: 1px solid var(--bordure-subtile);
+  background: rgba(8, 13, 17, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.corrige-item.est-correcte {
+  border-color: rgba(0, 245, 160, 0.32);
+}
+
+.corrige-item.est-incorrecte {
+  border-color: rgba(255, 92, 119, 0.38);
+}
+
+.corrige-item.est-omise {
+  border-color: rgba(255, 184, 0, 0.38);
+}
+
+.corrige-item-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.corrige-numero {
+  font-family: var(--police-mono);
+  font-size: 0.84rem;
+  color: var(--texte-secondaire);
+  font-variant-numeric: tabular-nums;
+}
+
+.corrige-statut {
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.corrige-statut.statut-ok {
+  color: var(--accent-emeraude);
+}
+
+.corrige-statut.statut-ko {
+  color: var(--erreur-corail);
+}
+
+.corrige-statut.statut-vide {
+  color: var(--accent-ambre);
+}
+
+.corrige-enonce {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.corrige-reponses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  font-size: 0.92rem;
+}
+
+.corrige-reponse-bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.corrige-reponse-label {
+  font-size: 0.8rem;
+  color: var(--texte-secondaire);
+}
+
+.corrige-reponse-valeur {
+  color: var(--texte-principal);
+  font-weight: 500;
+}
+
+.corrige-reponse-valeur.valeur-bonne {
+  color: var(--accent-emeraude);
+}
+
+.corrige-reponse-valeur.valeur-fausse {
+  color: var(--erreur-corail);
+}
+
+.corrige-reponse-valeur.valeur-omise {
+  color: var(--accent-ambre);
+}
+
+.corrige-explication {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--bordure-subtile);
+  font-size: 0.9rem;
+  color: var(--texte-secondaire);
+  line-height: 1.55;
+}
+
+.corrige-parfait {
+  margin: 0;
+  padding: 20px;
+  border-radius: var(--rayon-element);
+  border: 1px solid var(--bordure-emeraude);
+  background: var(--accent-emeraude-fond);
+  color: var(--texte-principal);
+  font-weight: 500;
+}
+
+/* 11. RESPONSIVE MOBILE (<= 640px) */
+@media (max-width: 640px) {
+  .conteneur {
+    padding: 0 16px;
+  }
+
+  .panneau {
+    padding: 20px;
+  }
+
+  .entete-contenu {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12px 0;
+    gap: 2px;
+  }
+
+  .grille-themes {
+    grid-template-columns: 1fr;
+  }
+
+  .barre-action-accueil {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .historique-entete {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .grille-puces {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .puce-question {
+    min-height: 44px;
+  }
+
+  .navigation-pied {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navigation-gauche {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .synthese-entete {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bloc-score {
+    text-align: left;
+  }
+
+  .grille-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .corrige-reponses {
+    grid-template-columns: 1fr;
+  }
+
+  .resultat-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pied-contenu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+/* 12. RESPECT DES PRÉFÉRENCES D'ANIMATION RÉDUITE */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QCM Informatique L2 MIAGE - IUA</title>
+    <meta
+      name="description"
+      content="Application interactive de QCM en informatique (Algorithmique et Réseaux informatiques) pour la Licence 2 MIAGE à l'Institut Universitaire d'Abidjan."
+    />
+    <meta property="og:title" content="QCM Informatique L2 MIAGE - IUA" />
+    <meta
+      property="og:description"
+      content="Application interactive de QCM en informatique (Algorithmique et Réseaux informatiques) pour la Licence 2 MIAGE à l'Institut Universitaire d'Abidjan."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Chargement des polices Google Fonts : Space Grotesk, Plus Jakarta Sans et JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feuille de style principale (relative pour fonctionner sous Live Server / http.server) -->
+    <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <!-- Halo lumineux discret d'arrière-plan (pure décoration CSS non interactive) -->
+    <div class="arriere-plan-halo" aria-hidden="true"></div>
+
+    <!-- En-tête institutionnel sobre sur une seule ligne -->
+    <header class="entete-principale">
+      <div class="conteneur entete-contenu">
+        <span class="marque-titre">IUA · Licence 2 MIAGE</span>
+        <span class="entete-contexte">JavaScript &amp; jQuery · Exercice 2</span>
+      </div>
+    </header>
+
+    <!-- Zone de contenu principale centrée -->
+    <main class="conteneur zone-principale">
+      <!-- Bandeau d'erreur affiché uniquement si le chargement de questions.json échoue -->
+      <section
+        id="bloc-erreur"
+        class="panneau panneau-erreur"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      >
+        <div class="erreur-entete">
+          <svg
+            class="icone-alerte"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <h2>Impossible de charger la banque de questions</h2>
+        </div>
+        <p id="message-erreur" class="erreur-texte"></p>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ÉCRAN 1 : ACCUEIL, CHOIX DU THÈME ET HISTORIQUE DES TENTATIVES       -->
+      <!-- =================================================================== -->
+      <section id="ecran-accueil" class="ecran" aria-labelledby="titre-accueil">
+        <div class="panneau panneau-accueil">
+          <div class="hero-intro">
+            <p class="sur-titre">Institut Universitaire d'Abidjan · Évaluation continue</p>
+            <h1 id="titre-accueil">QCM interactif en informatique</h1>
+            <p class="sous-titre">
+              Choisissez une matière ci-dessous pour démarrer une série aléatoire de 10 questions
+              sans doublon. Vos réponses sont conservées lors de la navigation avant la remise finale.
+            </p>
+          </div>
+
+          <!-- Grille de sélection des deux thèmes imposés par le sujet -->
+          <div class="grille-themes" role="group" aria-label="Choix du thème du questionnaire">
+            <button
+              type="button"
+              class="carte-theme"
+              data-theme="Algorithmique"
+              aria-pressed="false"
+            >
+              <div class="carte-theme-haut">
+                <span class="carte-theme-index">01</span>
+                <span class="carte-theme-etat" aria-hidden="true">Sélectionner</span>
+              </div>
+              <h2 class="carte-theme-titre">Algorithmique</h2>
+              <p class="carte-theme-desc">
+                Complexité asymptotique, structures de données, tris, récursivité, arbres et graphes.
+              </p>
+              <p class="carte-theme-meta" id="compteur-algo">
+                15 questions · 10 tirées au hasard
+              </p>
+            </button>
+
+            <button
+              type="button"
+              class="carte-theme"
+              data-theme="Réseaux informatiques"
+              aria-pressed="false"
+            >
+              <div class="carte-theme-haut">
+                <span class="carte-theme-index">02</span>
+                <span class="carte-theme-etat" aria-hidden="true">Sélectionner</span>
+              </div>
+              <h2 class="carte-theme-titre">Réseaux informatiques</h2>
+              <p class="carte-theme-desc">
+                Modèle OSI, DNS, adressage IPv4/IPv6, TCP/UDP, routage, DHCP, ARP et VLAN.
+              </p>
+              <p class="carte-theme-meta" id="compteur-reseaux">
+                15 questions · 10 tirées au hasard
+              </p>
+            </button>
+          </div>
+
+          <!-- Bouton de lancement du QCM -->
+          <div class="barre-action-accueil">
+            <p id="indication-theme" class="texte-secondaire">
+              Sélectionnez un thème pour activer le bouton de démarrage.
+            </p>
+            <button type="button" id="btn-commencer" class="bouton bouton-primaire" disabled>
+              Commencer
+            </button>
+          </div>
+        </div>
+
+        <!-- Extension : Historique persistant des tentatives via localStorage -->
+        <section id="section-historique" class="panneau panneau-historique" aria-labelledby="titre-historique">
+          <div class="historique-entete">
+            <div>
+              <h2 id="titre-historique">Historique des tentatives</h2>
+              <p class="texte-secondaire">
+                Enregistré automatiquement dans votre navigateur.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn-effacer-historique"
+              class="bouton bouton-secondaire bouton-petit"
+              disabled
+            >
+              Effacer l'historique
+            </button>
+          </div>
+
+          <p id="historique-vide" class="historique-vide">
+            Aucune tentative enregistrée pour le moment. Complétez un QCM pour voir votre progression.
+          </p>
+
+          <div id="conteneur-tableau-historique" class="tableau-enveloppe" hidden>
+            <table class="tableau-historique">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Thème</th>
+                  <th scope="col" class="col-score">Score</th>
+                </tr>
+              </thead>
+              <tbody id="corps-historique"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ÉCRAN 2 : QUESTIONNAIRE INTERACTIF (1 QUESTION À LA FOIS)           -->
+      <!-- =================================================================== -->
+      <section
+        id="ecran-questionnaire"
+        class="ecran"
+        aria-labelledby="enonce-question"
+        hidden
+      >
+        <div class="panneau panneau-questionnaire">
+          <!-- En-tête de progression en direct -->
+          <div class="progression-entete">
+            <div class="progression-metadonnees">
+              <span id="titre-theme-actif" class="theme-actif-texte">Thème</span>
+              <span class="separateur-meta" aria-hidden="true">·</span>
+              <span id="texte-progression" class="texte-progression" aria-live="polite">
+                Question 1 sur 10. 0 réponse donnée
+              </span>
+            </div>
+
+            <!-- Barre de progression visuelle -->
+            <div
+              id="barre-progression"
+              class="barre-progression-piste"
+              role="progressbar"
+              aria-valuemin="1"
+              aria-valuemax="10"
+              aria-valuenow="1"
+              aria-label="Progression dans le questionnaire"
+            >
+              <div id="barre-progression-remplissage" class="barre-progression-remplissage"></div>
+            </div>
+
+            <!-- Repères rapides cliquables 1 à 10 -->
+            <nav
+              id="navigation-puces"
+              class="grille-puces"
+              aria-label="Navigation directe par numéro de question"
+            ></nav>
+          </div>
+
+          <!-- Zone d'affichage de la question active -->
+          <div class="zone-question">
+            <p id="numero-question-courante" class="numero-question-etiquette">Question 1 / 10</p>
+            <h2 id="enonce-question" class="enonce-question"></h2>
+
+            <!-- Formulaire contenant les 4 boutons radio stylisés -->
+            <form id="formulaire-qcm" class="formulaire-qcm">
+              <fieldset class="fieldset-propositions">
+                <legend class="lecteur-ecran-seul">Choisissez une seule réponse</legend>
+                <div id="liste-propositions" class="liste-propositions"></div>
+              </fieldset>
+            </form>
+          </div>
+
+          <!-- Boutons de navigation et de soumission finale -->
+          <div class="navigation-pied">
+            <div class="navigation-gauche">
+              <button type="button" id="btn-precedent" class="bouton bouton-secondaire">
+                Précédent
+              </button>
+              <button type="button" id="btn-suivant" class="bouton bouton-secondaire">
+                Suivant
+              </button>
+            </div>
+            <button type="button" id="btn-terminer" class="bouton bouton-primaire">
+              Terminer
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ÉCRAN 3 : RÉSULTAT FINAL ET CORRIGÉ DÉTAILLÉ                        -->
+      <!-- =================================================================== -->
+      <section id="ecran-resultat" class="ecran" aria-labelledby="titre-resultat" hidden>
+        <!-- Panneau de synthèse du score -->
+        <div class="panneau panneau-synthese">
+          <div class="synthese-entete">
+            <div>
+              <p id="resultat-theme-label" class="sur-titre">Résultat du questionnaire</p>
+              <h1 id="titre-resultat">Bilan de la tentative</h1>
+            </div>
+            <div class="bloc-score" aria-live="polite">
+              <span id="score-final" class="score-valeur">0 / 10</span>
+              <span id="appreciation-score" class="score-appreciation"></span>
+            </div>
+          </div>
+
+          <!-- Détail chiffré clair sans surcharge visuelle -->
+          <div class="grille-stats">
+            <div class="stat-item">
+              <span class="stat-label">Bonnes réponses</span>
+              <span id="stat-bonnes" class="stat-chiffre stat-succes">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Erreurs ou omissions</span>
+              <span id="stat-erreurs" class="stat-chiffre stat-erreur">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Taux de réussite</span>
+              <span id="stat-pourcentage" class="stat-chiffre">0 %</span>
+            </div>
+          </div>
+
+          <!-- Actions pour relancer ou changer de thème -->
+          <div class="resultat-actions">
+            <button type="button" id="btn-recommencer-theme" class="bouton bouton-primaire">
+              Recommencer le thème
+            </button>
+            <button type="button" id="btn-changer-theme" class="bouton bouton-secondaire">
+              Changer de thème
+            </button>
+          </div>
+        </div>
+
+        <!-- Panneau du corrigé complet avec filtre Tout / Erreurs -->
+        <div class="panneau panneau-corrige">
+          <div class="corrige-entete">
+            <div>
+              <h2>Corrigé détaillé</h2>
+              <p class="texte-secondaire">
+                Chaque bonne réponse vaut 1 point ; une erreur ou absence de réponse vaut 0.
+              </p>
+            </div>
+
+            <!-- Contrôle segmenté pour filtrer Toutes vs Erreurs uniquement -->
+            <div id="filtre-corrige" class="barre-filtre" role="group" aria-label="Filtrer le corrigé">
+              <button
+                type="button"
+                id="btn-filtre-tout"
+                class="bouton-filtre est-actif"
+                aria-pressed="true"
+              >
+                Toutes (10)
+              </button>
+              <button
+                type="button"
+                id="btn-filtre-erreurs"
+                class="bouton-filtre"
+                aria-pressed="false"
+              >
+                Erreurs uniquement (0)
+              </button>
+            </div>
+          </div>
+
+          <div id="liste-corrige" class="liste-corrige"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pied de page discret -->
+    <footer class="pied-page">
+      <div class="conteneur pied-contenu">
+        <span>Institut Universitaire d'Abidjan · Licence 2 MIAGE</span>
+        <span>QCM Interactif · JavaScript natif</span>
+      </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- BOÎTE MODALE : ALERTE LORSQU'IL RESTE DES QUESTIONS SANS RÉPONSE     -->
+    <!-- =================================================================== -->
+    <div
+      id="modale-confirmation"
+      class="modale-voile"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titre-modale"
+      aria-describedby="message-modale"
+      hidden
+    >
+      <div class="modale-boite">
+        <div class="modale-entete">
+          <svg
+            class="icone-ambre"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <h2 id="titre-modale">Questions sans réponse détectées</h2>
+        </div>
+
+        <p id="message-modale" class="modale-message"></p>
+
+        <div class="modale-actions">
+          <button type="button" id="btn-revenir-qcm" class="bouton bouton-secondaire">
+            Revenir au QCM
+          </button>
+          <button type="button" id="btn-confirmer-remise" class="bouton bouton-avertissement">
+            Confirmer la remise
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script applicatif principal -->
+    <script src="app.js" defer></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
