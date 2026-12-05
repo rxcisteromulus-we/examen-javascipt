@@ -182,11 +182,10 @@ body {
   gap: 0.75rem;
 }
 
-/* Barre de boutons d'actions */
+/* Barre d'action pour le bouton de réinitialisation */
 .barre-actions {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.65rem;
+  grid-template-columns: 1fr;
   padding-top: 0.15rem;
 }
 
@@ -214,21 +213,6 @@ body {
   transform: scale(0.98);
 }
 
-.bouton-principal {
-  background-color: var(--accent-emerald);
-  color: #05130e;
-}
-
-.bouton-principal:hover {
-  background-color: #20ffb1;
-}
-
-/* État actif du bouton Autour de moi */
-.bouton-principal[aria-pressed='true'] {
-  background-color: var(--accent-amber);
-  color: #161002;
-}
-
 .bouton-secondaire {
   background-color: transparent;
   color: var(--text-primary);
@@ -240,7 +224,7 @@ body {
   border-color: var(--accent-emerald);
 }
 
-/* Messages d'information ou d'erreur (géolocalisation, fetch) */
+/* Messages d'information ou d'erreur (chargement fetch) */
 .message-etat {
   padding: 0.65rem 0.8rem;
   border-radius: var(--radius-sm);

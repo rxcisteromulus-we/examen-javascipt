@@ -14,7 +14,6 @@
 const COORDONNEES_ABIDJAN = [5.348, -4.035];
 const ZOOM_INITIAL = 12;
 const ZOOM_FOCUS_LIEU = 15;
-const RAYON_PROXIMITE_KM = 2;
 
 /** Correspondance entre chaque catégorie et sa classe CSS de couleur */
 const CLASSES_CATEGORIES = {
@@ -45,8 +44,6 @@ const etatApplication = {
   recherche: '',
   commune: '',
   categorie: '',
-  filtreProximiteActif: false,
-  positionUtilisateur: null,
   lieuSelectionneId: null,
   marqueursParId: new Map(),
 };
@@ -54,14 +51,12 @@ const etatApplication = {
 /** Variables Leaflet (initialisées au chargement de la page) */
 let carte = null;
 let groupeMarqueurs = null;
-let groupeGeolocalisation = null;
 
 /** Références vers les éléments HTML manipulés par le script */
 const elementsDom = {
   champRecherche: document.getElementById('champ-recherche'),
   filtreCommune: document.getElementById('filtre-commune'),
   filtreCategorie: document.getElementById('filtre-categorie'),
-  btnAutourDeMoi: document.getElementById('btn-autour-de-moi'),
   btnReinitialiser: document.getElementById('btn-reinitialiser'),
   btnReinitialiserVide: document.getElementById('btn-reinitialiser-vide'),
   compteurResultats: document.getElementById('compteur-resultats'),
@@ -78,7 +73,7 @@ const elementsDom = {
 
 /**
  * Crée la carte Leaflet centrée sur Abidjan, ajoute le fond OpenStreetMap
- * et prépare les deux couches de marqueurs (lieux + géolocalisation).
+ * et prépare la couche qui recevra les marqueurs des lieux.
  */
 function initialiserCarte() {
   carte = L.map('carte', {
@@ -96,9 +91,6 @@ function initialiserCarte() {
 
   // Couche regroupant les marqueurs des lieux filtrés
   groupeMarqueurs = L.layerGroup().addTo(carte);
-
-  // Couche séparée pour le marqueur utilisateur et le cercle de 2 km
-  groupeGeolocalisation = L.layerGroup().addTo(carte);
 }
 
 /* --------------------------------------------------------------------------
@@ -179,7 +171,7 @@ async function chargerLieux() {
 }
 
 /* --------------------------------------------------------------------------
-   5. OUTILS DE TEXTE ET CALCUL DE DISTANCE (HAVERSINE)
+   5. OUTILS DE TEXTE ET AFFICHAGE DES MESSAGES D'ÉTAT
    -------------------------------------------------------------------------- */
 
 /**
@@ -197,24 +189,19 @@ function normaliserTexte(texte) {
 }
 
 /**
- * Calcule la distance en kilomètres entre deux points GPS
- * grâce à la formule trigonométrique de Haversine.
- * @returns {number} Distance en km
+ * Affiche un message d'information ou d'erreur dans le panneau latéral.
  */
-function calculerDistanceKm(lat1, lon1, lat2, lon2) {
-  const rayonTerreKm = 6371;
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+function afficherMessageEtat(texte, type = 'info') {
+  if (!texte) {
+    elementsDom.zoneMessageEtat.hidden = true;
+    elementsDom.zoneMessageEtat.textContent = '';
+    elementsDom.zoneMessageEtat.className = 'message-etat';
+    return;
+  }
 
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return rayonTerreKm * c;
+  elementsDom.zoneMessageEtat.textContent = texte;
+  elementsDom.zoneMessageEtat.className = `message-etat ${type}`;
+  elementsDom.zoneMessageEtat.hidden = false;
 }
 
 /* --------------------------------------------------------------------------
@@ -222,8 +209,8 @@ function calculerDistanceKm(lat1, lon1, lat2, lon2) {
    -------------------------------------------------------------------------- */
 
 /**
- * Filtre le tableau de lieux selon la recherche textuelle, la commune,
- * la catégorie et l'option "Autour de moi", puis met à jour la carte et la liste.
+ * Filtre le tableau de lieux selon la recherche textuelle, la commune
+ * et la catégorie, puis met à jour la carte et la liste.
  */
 function appliquerFiltres() {
   const motCle = normaliserTexte(etatApplication.recherche);
@@ -243,24 +230,7 @@ function appliquerFiltres() {
       etatApplication.categorie === '' ||
       lieu.categorie === etatApplication.categorie;
 
-    // 4) Filtre facultatif de proximité (<= 2 km autour de l'utilisateur)
-    let correspondProximite = true;
-    if (etatApplication.filtreProximiteActif && etatApplication.positionUtilisateur) {
-      const distance = calculerDistanceKm(
-        etatApplication.positionUtilisateur.latitude,
-        etatApplication.positionUtilisateur.longitude,
-        lieu.latitude,
-        lieu.longitude
-      );
-      correspondProximite = distance <= RAYON_PROXIMITE_KM;
-    }
-
-    return (
-      correspondNom &&
-      correspondCommune &&
-      correspondCategorie &&
-      correspondProximite
-    );
+    return correspondNom && correspondCommune && correspondCategorie;
   });
 
   // Si le lieu précédemment sélectionné n'est plus dans les résultats, on le désélectionne
@@ -312,20 +282,6 @@ function creerContenuPopup(lieu) {
   conteneur.appendChild(titre);
   conteneur.appendChild(details);
   conteneur.appendChild(coords);
-
-  // Afficher aussi la distance si la géolocalisation est active
-  if (etatApplication.positionUtilisateur) {
-    const distance = calculerDistanceKm(
-      etatApplication.positionUtilisateur.latitude,
-      etatApplication.positionUtilisateur.longitude,
-      lieu.latitude,
-      lieu.longitude
-    );
-    const infoDistance = document.createElement('p');
-    infoDistance.className = 'popup-details';
-    infoDistance.textContent = `Distance estimée : ${distance.toFixed(2)} km`;
-    conteneur.appendChild(infoDistance);
-  }
 
   return conteneur;
 }
@@ -401,9 +357,8 @@ function afficherListe(lieux) {
   elementsDom.listeLieux.textContent = '';
 
   if (lieux.length === 0) {
-    elementsDom.texteEtatVide.textContent = etatApplication.filtreProximiteActif
-      ? 'Aucun lieu trouvé dans un rayon de 2 km avec vos filtres actuels.'
-      : 'Aucun lieu ne correspond à votre recherche ou aux filtres sélectionnés.';
+    elementsDom.texteEtatVide.textContent =
+      'Aucun lieu ne correspond à votre recherche ou aux filtres sélectionnés.';
     elementsDom.etatVide.hidden = false;
     return;
   }
@@ -446,25 +401,6 @@ function afficherListe(lieux) {
     meta.appendChild(spanCategorie);
     meta.appendChild(separateur);
     meta.appendChild(spanCommune);
-
-    // Si la position utilisateur est connue, afficher la distance à côté
-    if (etatApplication.positionUtilisateur) {
-      const distance = calculerDistanceKm(
-        etatApplication.positionUtilisateur.latitude,
-        etatApplication.positionUtilisateur.longitude,
-        lieu.latitude,
-        lieu.longitude
-      );
-      const sepDistance = document.createElement('span');
-      sepDistance.setAttribute('aria-hidden', 'true');
-      sepDistance.textContent = '·';
-
-      const spanDistance = document.createElement('span');
-      spanDistance.textContent = `${distance.toFixed(1)} km`;
-
-      meta.appendChild(sepDistance);
-      meta.appendChild(spanDistance);
-    }
 
     const coords = document.createElement('span');
     coords.className = 'lieu-coordonnees';
@@ -524,140 +460,7 @@ function selectionnerLieu(lieuId, centrerSurCarte) {
 }
 
 /* --------------------------------------------------------------------------
-   9. EXTENSION FACULTATIVE : GÉOLOCALISATION "AUTOUR DE MOI" (2 KM)
-   -------------------------------------------------------------------------- */
-
-/**
- * Affiche un message d'information, de succès ou d'erreur dans le panneau.
- */
-function afficherMessageEtat(texte, type = 'info') {
-  if (!texte) {
-    elementsDom.zoneMessageEtat.hidden = true;
-    elementsDom.zoneMessageEtat.textContent = '';
-    elementsDom.zoneMessageEtat.className = 'message-etat';
-    return;
-  }
-
-  elementsDom.zoneMessageEtat.textContent = texte;
-  elementsDom.zoneMessageEtat.className = `message-etat ${type}`;
-  elementsDom.zoneMessageEtat.hidden = false;
-}
-
-/**
- * Dessine le repère de l'utilisateur et le cercle de 2 km sur la carte.
- */
-function afficherCercleProximite(latitude, longitude) {
-  groupeGeolocalisation.clearLayers();
-
-  const cercle = L.circle([latitude, longitude], {
-    radius: RAYON_PROXIMITE_KM * 1000,
-    color: '#ffb800',
-    weight: 1.5,
-    fillColor: '#ffb800',
-    fillOpacity: 0.08,
-  });
-
-  const marqueurPosition = L.circleMarker([latitude, longitude], {
-    radius: 7,
-    color: '#070b0e',
-    weight: 2,
-    fillColor: '#ffb800',
-    fillOpacity: 1,
-  });
-
-  const popupPosition = document.createElement('div');
-  popupPosition.className = 'popup-fiche';
-  const titre = document.createElement('strong');
-  titre.textContent = 'Votre position actuelle';
-  const sousTitre = document.createElement('span');
-  sousTitre.className = 'popup-details';
-  sousTitre.textContent = `Rayon de recherche : ${RAYON_PROXIMITE_KM} km`;
-  popupPosition.appendChild(titre);
-  popupPosition.appendChild(sousTitre);
-
-  marqueurPosition.bindPopup(popupPosition);
-
-  cercle.addTo(groupeGeolocalisation);
-  marqueurPosition.addTo(groupeGeolocalisation);
-
-  carte.fitBounds(cercle.getBounds(), { padding: [24, 24] });
-}
-
-/**
- * Gère le clic sur le bouton "Autour de moi (2 km)".
- * En cas de refus de permission ou d'erreur, informe l'utilisateur tout en
- * laissant la recherche et les filtres pleinement fonctionnels.
- */
-function gererAutourDeMoi() {
-  // Si le mode proximité est déjà actif, un second clic le désactive simplement
-  if (etatApplication.filtreProximiteActif) {
-    etatApplication.filtreProximiteActif = false;
-    elementsDom.btnAutourDeMoi.setAttribute('aria-pressed', 'false');
-    groupeGeolocalisation.clearLayers();
-    afficherMessageEtat('');
-    appliquerFiltres();
-    return;
-  }
-
-  if (!('geolocation' in navigator)) {
-    afficherMessageEtat(
-      'La géolocalisation n’est pas prise en charge par ce navigateur. La recherche et les filtres restent disponibles.',
-      'erreur'
-    );
-    return;
-  }
-
-  elementsDom.btnAutourDeMoi.disabled = true;
-  elementsDom.btnAutourDeMoi.textContent = 'Localisation...';
-  afficherMessageEtat('Demande de localisation GPS en cours...');
-
-  navigator.geolocation.getCurrentPosition(
-    (position) => {
-      elementsDom.btnAutourDeMoi.disabled = false;
-      elementsDom.btnAutourDeMoi.textContent = 'Autour de moi (2 km)';
-
-      const { latitude, longitude } = position.coords;
-      etatApplication.positionUtilisateur = { latitude, longitude };
-      etatApplication.filtreProximiteActif = true;
-      elementsDom.btnAutourDeMoi.setAttribute('aria-pressed', 'true');
-
-      afficherCercleProximite(latitude, longitude);
-      appliquerFiltres();
-
-      const nbTrouves = elementsDom.listeLieux.children.length;
-      afficherMessageEtat(
-        `Position détectée : ${nbTrouves} lieu(x) dans un rayon de ${RAYON_PROXIMITE_KM} km.`,
-        'succes'
-      );
-    },
-    (erreur) => {
-      elementsDom.btnAutourDeMoi.disabled = false;
-      elementsDom.btnAutourDeMoi.textContent = 'Autour de moi (2 km)';
-      elementsDom.btnAutourDeMoi.setAttribute('aria-pressed', 'false');
-      etatApplication.filtreProximiteActif = false;
-
-      let message =
-        'Impossible d’obtenir votre position. Vous pouvez continuer à utiliser la recherche et les filtres.';
-      if (erreur.code === erreur.PERMISSION_DENIED) {
-        message =
-          'Autorisation de géolocalisation refusée. La recherche par nom et les filtres par commune/catégorie restent utilisables.';
-      } else if (erreur.code === erreur.TIMEOUT) {
-        message =
-          'Délai de géolocalisation dépassé. La recherche et les filtres restent utilisables.';
-      }
-
-      afficherMessageEtat(message, 'erreur');
-    },
-    {
-      enableHighAccuracy: true,
-      timeout: 8000,
-      maximumAge: 60000,
-    }
-  );
-}
-
-/* --------------------------------------------------------------------------
-   10. RÉINITIALISATION COMPLÈTE
+   9. RÉINITIALISATION COMPLÈTE
    -------------------------------------------------------------------------- */
 
 /**
@@ -668,24 +471,19 @@ function reinitialiserApplication() {
   etatApplication.recherche = '';
   etatApplication.commune = '';
   etatApplication.categorie = '';
-  etatApplication.filtreProximiteActif = false;
   etatApplication.lieuSelectionneId = null;
 
   elementsDom.champRecherche.value = '';
   elementsDom.filtreCommune.value = '';
   elementsDom.filtreCategorie.value = '';
-  elementsDom.btnAutourDeMoi.setAttribute('aria-pressed', 'false');
-  elementsDom.btnAutourDeMoi.textContent = 'Autour de moi (2 km)';
 
-  groupeGeolocalisation.clearLayers();
   afficherMessageEtat('');
-
   appliquerFiltres();
   carte.setView(COORDONNEES_ABIDJAN, ZOOM_INITIAL, { animate: true });
 }
 
 /* --------------------------------------------------------------------------
-   11. BRANCHEMENT DES ÉVÉNEMENTS ET DÉMARRAGE
+   10. BRANCHEMENT DES ÉVÉNEMENTS ET DÉMARRAGE
    -------------------------------------------------------------------------- */
 
 function initialiserEvenements() {
@@ -707,10 +505,7 @@ function initialiserEvenements() {
     appliquerFiltres();
   });
 
-  // Extension facultative : rayon de 2 km autour de l'utilisateur
-  elementsDom.btnAutourDeMoi.addEventListener('click', gererAutourDeMoi);
-
-  // Réinitialisation depuis la barre d'actions ou l'état vide
+  // Réinitialisation depuis la barre d'action ou l'état vide
   elementsDom.btnReinitialiser.addEventListener('click', reinitialiserApplication);
   elementsDom.btnReinitialiserVide.addEventListener(
     'click',
