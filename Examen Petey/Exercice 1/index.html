@@ -18,11 +18,11 @@
     />
     <meta property="og:type" content="website" />
 
-    <!-- Polices Google Fonts : Space Grotesk (titres), Plus Jakarta Sans (lecture), JetBrains Mono (coordonnées/compteurs) -->
+    <!-- Polices Google Fonts : Bricolage Grotesque (titres), Plus Jakarta Sans (lecture), JetBrains Mono (coordonnées/compteurs) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -34,13 +34,30 @@
     />
 
     <!-- Feuille de style personnalisée du projet -->
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=startup2" />
   </head>
   <body>
-    <!-- En-tête compact : titre du projet et compteur global de lieux -->
+    <!-- En-tête compact : identité du projet et compteur dynamique -->
     <header class="entete-application">
       <div class="entete-identite">
-        <h1 class="titre-principal">Abidjan Campus Map</h1>
+        <div class="entete-marque">
+          <svg
+            class="icone-marque"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <h1 class="titre-principal">Abidjan Campus Map</h1>
+        </div>
         <p class="sous-titre-academique">
           L2 MIAGE · Institut Universitaire d'Abidjan · Cocody &amp; Yopougon
         </p>
@@ -59,13 +76,30 @@
         <section class="section-filtres" aria-label="Filtres de recherche">
           <div class="groupe-champ">
             <label for="champ-recherche" class="libelle-champ">Rechercher un lieu</label>
-            <input
-              type="search"
-              id="champ-recherche"
-              class="champ-saisie"
-              placeholder="Ex : centre, CHU, IUA, gare..."
-              autocomplete="off"
-            />
+            <div class="champ-recherche-conteneur">
+              <svg
+                class="icone-recherche"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="champ-recherche"
+                class="champ-saisie champ-saisie-recherche"
+                placeholder="Ex : centre, CHU, IUA, gare..."
+                autocomplete="off"
+              />
+            </div>
           </div>
 
           <!-- Sélecteurs Commune et Catégorie côte à côte -->
@@ -91,8 +125,16 @@
             </div>
           </div>
 
-          <!-- Bouton d'action : réinitialisation des filtres et de la carte -->
+          <!-- Boutons d'action : géolocalisation (2 km) et réinitialisation -->
           <div class="barre-actions">
+            <button
+              type="button"
+              id="btn-autour-de-moi"
+              class="bouton bouton-principal"
+              aria-pressed="false"
+            >
+              Autour de moi (2 km)
+            </button>
             <button
               type="button"
               id="btn-reinitialiser"
@@ -102,7 +144,7 @@
             </button>
           </div>
 
-          <!-- Zone d'information pour les messages d'état (erreurs de chargement) -->
+          <!-- Zone d'information pour les messages d'état (géolocalisation, erreurs de chargement) -->
           <div
             id="zone-message-etat"
             class="message-etat"
@@ -124,6 +166,22 @@
 
           <!-- Message affiché lorsqu'aucun lieu ne correspond aux filtres ou en cas d'erreur -->
           <div id="etat-vide" class="etat-vide" hidden>
+            <svg
+              class="etat-vide-icone"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+              <path d="M8 11h6" />
+            </svg>
             <p id="texte-etat-vide" class="etat-vide-texte">
               Aucun lieu ne correspond à votre recherche actuelle.
             </p>

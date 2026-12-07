@@ -1,11 +1,11 @@
 [
   {
     "id": 1,
-    "nom": "Institut Universitaire d'Abidjan (IUA)",
+    "nom": "IUA Campus Corniche",
     "categorie": "Enseignement",
     "commune": "Cocody",
-    "latitude": 5.38081,
-    "longitude": -3.98881
+    "latitude": 5.34151,
+    "longitude": -4.01512
   },
   {
     "id": 2,
@@ -73,11 +73,11 @@
   },
   {
     "id": 10,
-    "nom": "Centre de Santé Urbain de Yopougon Attié",
+    "nom": "Pharmacie de la Cité Verte",
     "categorie": "Santé",
     "commune": "Yopougon",
-    "latitude": 5.34144,
-    "longitude": -4.08005
+    "latitude": 5.32772,
+    "longitude": -4.11003
   },
   {
     "id": 11,
