@@ -1,41 +1,38 @@
 /* ==========================================================================
-   FEUILLE DE STYLE : Abidjan Campus Map — Palette Start-Up
-   Noir minuit (#0B0B0C) · Blanc pur (#FFFFFF) · Vert citron (#C6F432)
-   Effet : trame verticale discrète et halo lumineux vert citron
+   Abidjan Campus Map — palette Ink · Navy · Royal · Lime · White
+   Le bleu fait le travail, le lime attire le clic.
    ========================================================================== */
 
-/* Variables CSS globales (:root) */
 :root {
-  --noir-minuit: #0b0b0c;
-  --surface-sombre: #121215;
-  --surface-carte: #16171b;
-  --blanc-pur: #ffffff;
-  --vert-citron: #c6f432;
+  --ink: #0B0F14;
+  --navy: #0B1A5C;
+  --royal: #2F5BFF;
+  --lime: #D4F53C;
+  --white: #FFFFFF;
 
-  --texte-secondaire: rgba(255, 255, 255, 0.68);
-  --texte-discret: rgba(255, 255, 255, 0.52);
+  --bg-canvas: #eef1ff;
+  --bg-panel: #ffffff;
+  --bg-input: #ffffff;
+  --bg-soft: #f3f5ff;
+  --bg-hover: rgba(47, 91, 255, 0.07);
+  --bg-selected: rgba(47, 91, 255, 0.09);
+  --border-subtle: rgba(11, 26, 92, 0.2);
+  --border-hairline: rgba(11, 26, 92, 0.1);
 
-  --bordure-fine: rgba(255, 255, 255, 0.1);
-  --bordure-champ: rgba(255, 255, 255, 0.16);
-  --halo-citron: rgba(198, 244, 50, 0.16);
+  --text-primary: var(--ink);
+  --text-secondary: #4a5578;
 
-  /* Couleurs néon/pastels par catégorie (marqueurs, badges et légende) */
-  --cat-enseignement: #c6f432;
-  --cat-bibliotheque: #38bdf8;
-  --cat-sante: #fb7185;
-  --cat-gare: #fbbf24;
-
-  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --radius-lg: 10px;
-  --radius-md: 8px;
-  --radius-sm: 6px;
-  --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-lg: 28px;
+  --radius-md: 16px;
+  --radius-sm: 999px;
+  --shadow-panel: 0 18px 44px rgba(11, 26, 92, 0.16);
+  --transition-fast: 170ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
-/* Réinitialisation de base */
 *,
 *::before,
 *::after {
@@ -45,13 +42,12 @@
 html,
 body {
   margin: 0;
-  padding: 0;
-  height: 100%;
-  background-color: var(--noir-minuit);
-  color: var(--blanc-pur);
+  min-height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -61,233 +57,188 @@ body {
   min-height: 100vh;
 }
 
-/* ==========================================================================
-   EN-TÊTE (#0B0B0C avec halo subtil #C6F432 et texte #FFFFFF)
-   ========================================================================== */
+/* En-tête : dégradé Ink → Navy → Royal, comme la barre « gradient » du visuel */
 .entete-application {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 0.85rem 1.5rem;
-  background-color: var(--noir-minuit);
-  background-image: radial-gradient(
-    ellipse 45% 120% at 15% 0%,
-    rgba(198, 244, 50, 0.12),
-    transparent 70%
-  );
-  border-bottom: 1px solid var(--bordure-fine);
+  gap: 1.5rem;
+  padding: 1rem clamp(1.1rem, 3vw, 2.4rem);
+  color: var(--white);
+  background: linear-gradient(100deg, var(--ink) 0%, var(--navy) 52%, var(--royal) 100%);
+  box-shadow: 0 8px 24px rgba(11, 26, 92, 0.25);
   flex-shrink: 0;
 }
 
 .entete-identite {
   display: flex;
   align-items: baseline;
-  gap: 1.15rem;
+  gap: 0.9rem;
   flex-wrap: wrap;
 }
 
-.entete-marque {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.icone-marque {
-  color: var(--vert-citron);
-  filter: drop-shadow(0 0 8px rgba(198, 244, 50, 0.45));
-  flex-shrink: 0;
-}
-
 .titre-principal {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--blanc-pur);
+  letter-spacing: -0.05em;
+  color: var(--white);
   white-space: nowrap;
-  text-wrap: balance;
+}
+
+.titre-principal::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--lime);
+  box-shadow: 0 0 0 4px rgba(212, 245, 60, 0.22);
+  flex: 0 0 auto;
 }
 
 .sous-titre-academique {
   margin: 0;
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--texte-secondaire);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.82rem;
 }
 
 .entete-compteur {
   flex-shrink: 0;
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--bordure-fine);
 }
 
 .compteur-valeur {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--vert-citron);
   white-space: nowrap;
 }
 
-/* ==========================================================================
-   ESPACE DE TRAVAIL (PANNEAU SOMBRE TEXTURÉ + CARTE HARMONISÉE)
-   ========================================================================== */
+/* Espace principal : dégradé lavande → bleu, halo lime en bas à gauche */
 .espace-travail {
   flex: 1;
   display: grid;
-  grid-template-columns: 400px 1fr;
+  grid-template-columns: minmax(320px, 370px) minmax(0, 1fr);
+  gap: 16px;
   min-height: 0;
+  padding: 16px 18px 18px;
   overflow: hidden;
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(212, 245, 60, 0.28), transparent 40%),
+    linear-gradient(165deg, #f5f7ff 0%, #dde4ff 45%, #9fb3ff 100%);
 }
 
-/* Panneau latéral avec trame verticale discrète et lueur vert citron */
 .panneau-lateral {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background-color: var(--noir-minuit);
-  background-image:
-    radial-gradient(circle at 50% 18%, rgba(198, 244, 50, 0.11), transparent 55%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.025) 0 1px,
-      transparent 1px 28px
-    );
-  border-right: 1px solid var(--bordure-fine);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-panel);
 }
 
-/* ==========================================================================
-   FORMULAIRE DE RECHERCHE ET FILTRES
-   ========================================================================== */
 .section-filtres {
-  padding: 1.25rem;
-  background: linear-gradient(
-    180deg,
-    rgba(198, 244, 50, 0.06) 0%,
-    rgba(11, 11, 12, 0.88) 100%
-  );
-  border-bottom: 1px solid var(--bordure-fine);
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
   flex-shrink: 0;
 }
 
 .groupe-champ {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .libelle-champ {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.015em;
-  color: var(--blanc-pur);
-}
-
-.champ-recherche-conteneur {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.icone-recherche {
-  position: absolute;
-  left: 0.8rem;
-  color: var(--vert-citron);
-  opacity: 0.85;
-  pointer-events: none;
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .champ-saisie,
 .champ-select {
   width: 100%;
-  min-height: 42px;
-  padding: 0.5rem 0.8rem;
-  background-color: var(--surface-sombre);
-  color: var(--blanc-pur);
-  border: 1px solid var(--bordure-champ);
+  min-height: 43px;
+  padding: 0.6rem 1.05rem;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
+  outline: none;
+  background-color: var(--bg-input);
+  color: var(--ink);
   font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.86rem;
   transition:
     border-color var(--transition-fast),
     box-shadow var(--transition-fast),
     background-color var(--transition-fast);
 }
 
-.champ-saisie-recherche {
-  padding-left: 2.35rem;
-}
-
-.champ-select {
-  appearance: none;
-  padding-right: 2.2rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C6F432' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.7rem center;
-  background-size: 15px 15px;
-  cursor: pointer;
-}
-
 .champ-saisie::placeholder {
-  color: var(--texte-discret);
+  color: #8089a8;
+  opacity: 1;
 }
 
 .champ-saisie:hover,
 .champ-select:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-}
-
-.champ-saisie:focus,
-.champ-select:focus {
-  outline: none;
-  border-color: var(--vert-citron);
-  box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.22);
+  border-color: var(--royal);
 }
 
 .champ-saisie:focus-visible,
 .champ-select:focus-visible,
 .bouton:focus-visible,
 .element-lieu:focus-visible {
-  outline: 2px solid var(--vert-citron);
+  outline: 3px solid rgba(47, 91, 255, 0.4);
   outline-offset: 2px;
+  border-color: var(--royal);
 }
 
 .grille-selecteurs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
-/* Barre de boutons d'action façon start-up */
 .barre-actions {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 0.65rem;
-  padding-top: 0.2rem;
+  gap: 0.6rem;
+  padding-top: 0.1rem;
 }
 
 .bouton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
   min-height: 42px;
-  padding: 0.5rem 1.15rem;
-  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.81rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  border: 1px solid transparent;
   transition:
     background-color var(--transition-fast),
     color var(--transition-fast),
@@ -297,191 +248,154 @@ body {
 }
 
 .bouton:active {
-  transform: scale(0.98);
+  transform: translateY(1px);
 }
 
 .bouton:disabled {
-  opacity: 0.72;
   cursor: wait;
+  opacity: 0.7;
 }
 
-/* Bouton principal (« Autour de moi ») : #C6F432 éclatant avec texte #0B0B0C */
+/* Le lime = le bouton d'action principal */
 .bouton-principal {
-  background-color: var(--vert-citron);
-  color: var(--noir-minuit);
-  border-color: var(--vert-citron);
-  box-shadow: 0 0 20px rgba(198, 244, 50, 0.24);
-}
-
-.bouton-principal::before {
-  content: '';
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-  background-color: currentColor;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3'/%3E%3C/svg%3E");
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgba(160, 190, 0, 0.35);
 }
 
 .bouton-principal:hover {
-  background-color: var(--blanc-pur);
-  border-color: var(--blanc-pur);
-  color: var(--noir-minuit);
-  box-shadow: 0 0 26px rgba(198, 244, 50, 0.42);
+  background: var(--ink);
+  color: var(--lime);
+  box-shadow: 0 8px 18px rgba(11, 15, 20, 0.25);
 }
 
 .bouton-principal[aria-pressed='true'] {
-  background-color: var(--noir-minuit);
-  color: var(--vert-citron);
-  border-color: var(--vert-citron);
-  box-shadow: 0 0 24px rgba(198, 244, 50, 0.32);
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--lime);
 }
 
-/* Bouton secondaire (« Réinitialiser ») : sombre translucide bordé finement */
 .bouton-secondaire {
-  background-color: rgba(255, 255, 255, 0.04);
-  color: var(--blanc-pur);
-  border-color: var(--bordure-champ);
+  border-color: var(--border-subtle);
+  background: var(--white);
+  color: var(--navy);
 }
 
 .bouton-secondaire:hover {
-  background-color: rgba(198, 244, 50, 0.12);
-  border-color: var(--vert-citron);
-  color: var(--vert-citron);
+  border-color: var(--royal);
+  background: var(--bg-soft);
+  color: var(--royal);
 }
 
-/* Messages d'information ou d'erreur (géolocalisation, fetch) */
 .message-etat {
-  padding: 0.65rem 0.85rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--bordure-champ);
-  background-color: var(--surface-sombre);
-  color: var(--blanc-pur);
-  font-size: 0.82rem;
-  font-weight: 500;
-  line-height: 1.45;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(47, 91, 255, 0.3);
+  border-radius: 18px;
+  background: rgba(47, 91, 255, 0.08);
+  color: var(--navy);
+  font-size: 0.79rem;
+  line-height: 1.5;
 }
 
 .message-etat.erreur {
-  border-color: rgba(255, 255, 255, 0.35);
-  background-color: rgba(255, 255, 255, 0.06);
-  color: var(--blanc-pur);
+  border-color: var(--navy);
+  background: rgba(11, 26, 92, 0.09);
+  color: var(--navy);
+  font-weight: 600;
+  box-shadow: inset 4px 0 0 var(--ink);
 }
 
 .message-etat.succes {
-  border-color: rgba(198, 244, 50, 0.45);
-  background-color: rgba(198, 244, 50, 0.1);
-  color: var(--vert-citron);
+  border-color: rgba(120, 140, 0, 0.45);
+  background: rgba(212, 245, 60, 0.35);
+  color: var(--ink);
 }
 
-/* ==========================================================================
-   LISTE DES RÉSULTATS (CARTES #121215 + HALO #C6F432)
-   ========================================================================== */
+/* Liste des lieux */
 .section-resultats {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-height: 0;
-  padding: 1rem 1.25rem 1.25rem;
+  padding: 1.05rem 1.15rem 1.15rem;
 }
 
 .entete-liste {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--bordure-fine);
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
   flex-shrink: 0;
 }
 
 .titre-section {
   margin: 0;
+  color: var(--ink);
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--blanc-pur);
+  letter-spacing: -0.04em;
 }
 
 .texte-mono-discret {
+  color: var(--royal);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
-  color: var(--vert-citron);
 }
 
 .liste-lieux {
-  list-style: none;
-  margin: 0;
-  padding: 0 0.25rem 0 0;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+  margin: 0;
+  padding: 0 3px 1px 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-color: rgba(47, 91, 255, 0.4) transparent;
   scrollbar-width: thin;
-  scrollbar-color: rgba(198, 244, 50, 0.3) transparent;
 }
 
-.liste-lieux::-webkit-scrollbar {
-  width: 6px;
-}
-
-.liste-lieux::-webkit-scrollbar-thumb {
-  background-color: rgba(198, 244, 50, 0.28);
-  border-radius: 999px;
-}
-
-/* Carte de lieu sombre avec survol lumineux */
 .element-lieu {
-  width: 100%;
-  text-align: left;
-  padding: 0.9rem 1rem;
-  background-color: rgba(18, 18, 21, 0.92);
-  border: 1px solid var(--bordure-fine);
-  border-radius: var(--radius-md);
-  color: var(--blanc-pur);
-  cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.32rem;
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
   transition:
     background-color var(--transition-fast),
     border-color var(--transition-fast),
-    transform var(--transition-fast),
-    box-shadow var(--transition-fast);
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .element-lieu:hover {
-  background: radial-gradient(
-    circle at 90% 20%,
-    rgba(198, 244, 50, 0.12),
-    rgba(22, 23, 27, 0.98) 70%
-  );
-  border-color: rgba(198, 244, 50, 0.5);
   transform: translateY(-1px);
+  border-color: var(--royal);
+  background: #f6f8ff;
+  box-shadow: 0 8px 18px rgba(47, 91, 255, 0.14);
 }
 
-/* Carte sélectionnée avec halo radial vert citron façon dashboard start-up */
 .element-lieu.est-selectionne {
-  background: radial-gradient(
-    circle at 85% 15%,
-    rgba(198, 244, 50, 0.24),
-    rgba(18, 18, 21, 0.98) 75%
-  );
-  border-color: var(--vert-citron);
-  box-shadow: 0 0 24px rgba(198, 244, 50, 0.16);
+  border-color: var(--royal);
+  background: var(--bg-selected);
+  box-shadow: inset 4px 0 0 var(--royal);
 }
 
 .lieu-nom {
+  color: var(--ink);
   font-family: var(--font-display);
-  font-size: 0.97rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--blanc-pur);
-  line-height: 1.3;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
 }
 
 .lieu-meta {
@@ -489,81 +403,64 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.4rem;
-  font-size: 0.81rem;
-  font-weight: 500;
-  color: var(--texte-secondaire);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
 }
 
-/* Badges de catégorie dans la liste des résultats */
 .lieu-categorie {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.12rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.74rem;
   font-weight: 700;
-  border: 1px solid transparent;
 }
 
 .lieu-categorie::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(11, 15, 20, 0.28);
   border-radius: 50%;
-  background-color: currentColor;
-  flex-shrink: 0;
+  background: var(--repere, var(--royal));
 }
 
 .lieu-categorie-enseignement {
-  background-color: rgba(198, 244, 50, 0.12);
-  border-color: rgba(198, 244, 50, 0.4);
-  color: var(--cat-enseignement);
+  --repere: var(--royal);
+  color: var(--royal);
 }
 
 .lieu-categorie-bibliotheque {
-  background-color: rgba(56, 189, 248, 0.12);
-  border-color: rgba(56, 189, 248, 0.4);
-  color: var(--cat-bibliotheque);
+  --repere: var(--lime);
+  color: #5f6f00;
 }
 
 .lieu-categorie-sante {
-  background-color: rgba(251, 113, 133, 0.12);
-  border-color: rgba(251, 113, 133, 0.4);
-  color: var(--cat-sante);
+  --repere: var(--navy);
+  color: var(--navy);
 }
 
 .lieu-categorie-gare {
-  background-color: rgba(251, 191, 36, 0.12);
-  border-color: rgba(251, 191, 36, 0.4);
-  color: var(--cat-gare);
+  --repere: var(--ink);
+  color: var(--ink);
 }
 
 .lieu-coordonnees {
-  margin-top: 0.1rem;
+  color: #7a83a3;
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.67rem;
   font-variant-numeric: tabular-nums;
-  color: var(--vert-citron);
-  opacity: 0.85;
 }
 
-/* État vide */
 .etat-vide {
-  margin-top: 1rem;
-  padding: 2rem 1.25rem;
-  background-color: var(--surface-sombre);
-  border: 1px dashed var(--bordure-champ);
-  border-radius: var(--radius-md);
-  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
-}
-
-.etat-vide-icone {
-  color: var(--vert-citron);
+  gap: 0.9rem;
+  margin-top: 1rem;
+  padding: 1.5rem 1rem;
+  border: 1px dashed rgba(47, 91, 255, 0.4);
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  text-align: center;
 }
 
 .etat-vide[hidden],
@@ -573,133 +470,131 @@ body {
 
 .etat-vide-texte {
   margin: 0;
-  max-width: 28ch;
-  font-size: 0.88rem;
-  color: var(--texte-secondaire);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
 }
 
-/* ==========================================================================
-   CARTE INTERACTIVE LEAFLET SOMBRE HARMONISÉE, POPUPS ET MARQUEURS LUMINEUX
-   ========================================================================== */
+/* Carte et contrôles Leaflet */
 .zone-carte {
   position: relative;
+  min-width: 0;
   min-height: 420px;
   height: 100%;
-  background-color: var(--noir-minuit);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background: #e5e6e4;
+  box-shadow: var(--shadow-panel);
+}
+
+.zone-carte::before {
+  content: 'ABIDJAN  ·  COCODY & YOPOUGON';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 450;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 5px 16px rgba(11, 15, 20, 0.25);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  pointer-events: none;
 }
 
 .carte-leaflet {
   width: 100%;
   height: 100%;
-  background-color: var(--noir-minuit);
+  background-color: #e5e6e4;
 }
 
-/* Tuiles OpenStreetMap harmonisées en mode sombre obsidienne pour fusionner avec #0B0B0C */
-.leaflet-tile-pane {
-  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(94%) saturate(35%);
+.zone-carte .leaflet-tile-pane {
+  filter: saturate(0.8) contrast(0.98);
 }
 
-/* Contrôles Leaflet en Noir minuit + Vert citron */
-.leaflet-bar {
-  border: 1px solid var(--bordure-champ) !important;
-  border-radius: var(--radius-md) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+.leaflet-control-zoom {
   overflow: hidden;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 16px rgba(11, 26, 92, 0.18) !important;
 }
 
 .leaflet-control-zoom a {
   width: 34px !important;
   height: 34px !important;
+  border-color: var(--border-hairline) !important;
+  background: var(--white) !important;
+  color: var(--navy) !important;
   line-height: 34px !important;
-  background-color: var(--surface-sombre) !important;
-  color: var(--blanc-pur) !important;
-  border-bottom: 1px solid var(--bordure-fine) !important;
-  font-weight: 700 !important;
-}
-
-.leaflet-control-zoom a:last-child {
-  border-bottom: none !important;
 }
 
 .leaflet-control-zoom a:hover {
-  background-color: var(--vert-citron) !important;
-  color: var(--noir-minuit) !important;
+  background: var(--royal) !important;
+  color: var(--white) !important;
 }
 
 .leaflet-control-attribution {
-  background-color: rgba(11, 11, 12, 0.88) !important;
-  color: var(--texte-secondaire) !important;
-  font-size: 0.72rem !important;
   padding: 3px 8px !important;
-  border-top-left-radius: 6px;
+  border-radius: 8px 0 0 0;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #4a5578 !important;
+  font-size: 0.65rem !important;
 }
 
 .leaflet-control-attribution a {
-  color: var(--vert-citron) !important;
-  font-weight: 600;
-}
-
-/* Popups sombres (#0B0B0C) avec bordure subtile #C6F432 et texte #FFFFFF */
-.leaflet-popup-content-wrapper {
-  border-radius: var(--radius-lg) !important;
-  padding: 2px !important;
+  color: var(--royal) !important;
 }
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background-color: var(--noir-minuit) !important;
-  color: var(--blanc-pur) !important;
-  border: 1px solid rgba(198, 244, 50, 0.4);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 24px rgba(198, 244, 50, 0.14) !important;
+  border: 1px solid var(--border-hairline);
+  background: var(--white) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 12px 30px rgba(11, 26, 92, 0.22) !important;
 }
 
-.leaflet-popup-content {
-  margin: 13px 16px !important;
+.leaflet-popup-content-wrapper {
+  border-radius: 18px !important;
 }
 
 .leaflet-popup-close-button {
-  top: 8px !important;
-  right: 8px !important;
-  color: var(--texte-secondaire) !important;
-}
-
-.leaflet-popup-close-button:hover {
-  color: var(--vert-citron) !important;
+  color: var(--navy) !important;
 }
 
 .popup-fiche {
-  min-width: 200px;
   display: flex;
+  min-width: 190px;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
 
 .popup-titre {
   margin: 0;
-  padding-right: 1rem;
+  color: var(--ink);
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  line-height: 1.25;
-  color: var(--blanc-pur);
+  letter-spacing: -0.03em;
 }
 
 .popup-details {
   margin: 0;
-  font-size: 0.82rem;
-  color: var(--texte-secondaire);
-  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
 }
 
 .popup-coords {
-  margin: 0.15rem 0 0;
+  margin: 0;
+  color: var(--royal);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
-  color: var(--vert-citron);
 }
 
-/* Marqueurs personnalisés par catégorie avec contour #0B0B0C et halo lumineux */
+/* Repères par catégorie */
 .marqueur-personnalise {
   display: flex;
   align-items: center;
@@ -707,171 +602,209 @@ body {
 }
 
 .marqueur-point {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--white);
   border-radius: 50%;
-  border: 2.5px solid var(--noir-minuit);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 1px 6px rgba(11, 15, 20, 0.55);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.marqueur-point.est-actif {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--royal), 0 2px 8px rgba(11, 15, 20, 0.4);
 }
 
 .marqueur-enseignement {
-  background-color: var(--cat-enseignement);
-  box-shadow: 0 0 10px rgba(198, 244, 50, 0.6), 0 0 0 1px rgba(198, 244, 50, 0.35);
+  background: var(--royal);
 }
 
 .marqueur-bibliotheque {
-  background-color: var(--cat-bibliotheque);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.35);
+  background: var(--lime);
 }
 
 .marqueur-sante {
-  background-color: var(--cat-sante);
-  box-shadow: 0 0 10px rgba(251, 113, 133, 0.6), 0 0 0 1px rgba(251, 113, 133, 0.35);
+  background: var(--navy);
 }
 
 .marqueur-gare {
-  background-color: var(--cat-gare);
-  box-shadow: 0 0 10px rgba(251, 191, 36, 0.6), 0 0 0 1px rgba(251, 191, 36, 0.35);
+  background: var(--ink);
 }
 
-/* Marqueur sélectionné : agrandissement et halo lumineux renforcé par catégorie */
-.marqueur-point.est-actif {
-  transform: scale(1.42);
-}
-
-.marqueur-enseignement.est-actif {
-  box-shadow: 0 0 0 4px rgba(198, 244, 50, 0.35), 0 0 22px rgba(198, 244, 50, 0.95);
-}
-
-.marqueur-bibliotheque.est-actif {
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35), 0 0 22px rgba(56, 189, 248, 0.95);
-}
-
-.marqueur-sante.est-actif {
-  box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.35), 0 0 22px rgba(251, 113, 133, 0.95);
-}
-
-.marqueur-gare.est-actif {
-  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.35), 0 0 22px rgba(251, 191, 36, 0.95);
-}
-
-/* Légende flottante sombre avec pastilles colorées par catégorie */
+/* Légende flottante */
 .legende-carte {
   position: absolute;
+  bottom: 1rem;
   left: 1rem;
-  bottom: 1.5rem;
   z-index: 400;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.95rem;
-  padding: 0.55rem 0.95rem;
-  background-color: rgba(11, 11, 12, 0.92);
-  border: 1px solid var(--bordure-champ);
-  border-radius: var(--radius-md);
-  backdrop-filter: blur(10px);
-  font-size: 0.78rem;
+  gap: 0.7rem 0.95rem;
+  max-width: min(560px, calc(100% - 2rem));
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 20px rgba(11, 26, 92, 0.2);
+  color: var(--navy);
+  font-size: 0.7rem;
   font-weight: 600;
-  color: var(--blanc-pur);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
 }
 
 .legende-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   white-space: nowrap;
 }
 
 .legende-repere {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: 1.5px solid var(--noir-minuit);
   display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(11, 15, 20, 0.3);
+  border-radius: 50%;
 }
 
 .legende-enseignement {
-  background-color: var(--cat-enseignement);
-  box-shadow: 0 0 8px rgba(198, 244, 50, 0.6);
+  background: var(--royal);
 }
 
 .legende-bibliotheque {
-  background-color: var(--cat-bibliotheque);
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+  background: var(--lime);
 }
 
 .legende-sante {
-  background-color: var(--cat-sante);
-  box-shadow: 0 0 8px rgba(251, 113, 133, 0.6);
+  background: var(--navy);
 }
 
 .legende-gare {
-  background-color: var(--cat-gare);
-  box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+  background: var(--ink);
 }
 
-/* ==========================================================================
-   RESPONSIVE MOBILE ET TABLETTE
-   ========================================================================== */
+/* Adaptation tablette et mobile */
 @media (max-width: 960px) {
   .espace-travail {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(400px, 55vh);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(390px, 52vh) auto;
     overflow: visible;
-  }
-
-  .panneau-lateral {
-    border-right: none;
-    border-bottom: 1px solid var(--bordure-fine);
-    order: 2;
   }
 
   .zone-carte {
     order: 1;
-    min-height: 380px;
+    min-height: 390px;
+    height: auto;
+  }
+
+  .panneau-lateral {
+    order: 2;
+    min-height: 430px;
   }
 
   .liste-lieux {
-    max-height: 360px;
+    max-height: 390px;
   }
 }
 
 @media (max-width: 560px) {
+  body {
+    display: block;
+  }
+
   .entete-application {
-    flex-direction: column;
     align-items: flex-start;
-    gap: 0.45rem;
-    padding: 0.85rem 1rem;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem;
   }
 
-  .entete-compteur {
-    padding-left: 0;
-    border-left: none;
+  .entete-identite {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
   }
 
-  .grille-selecteurs,
+  .titre-principal {
+    font-size: 1.13rem;
+  }
+
+  .sous-titre-academique {
+    font-size: 0.68rem;
+  }
+
+  .compteur-valeur {
+    min-height: 34px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.68rem;
+  }
+
+  .espace-travail {
+    gap: 12px;
+    grid-template-rows: minmax(330px, 46vh) auto;
+    padding: 12px;
+  }
+
+  .zone-carte {
+    min-height: 330px;
+    border-radius: 20px;
+  }
+
+  .panneau-lateral {
+    min-height: 0;
+    border-radius: 20px;
+  }
+
+  .section-filtres {
+    gap: 0.85rem;
+    padding: 1rem;
+  }
+
+  .grille-selecteurs {
+    gap: 0.55rem;
+  }
+
   .barre-actions {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 
   .bouton {
-    min-height: 44px;
+    padding-inline: 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .section-resultats {
+    padding: 0.95rem 1rem 1rem;
+  }
+
+  .liste-lieux {
+    max-height: 340px;
+  }
+
+  .zone-carte::before {
+    top: 12px;
+    right: 12px;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.55rem;
   }
 
   .legende-carte {
-    left: 0.65rem;
-    bottom: 1.75rem;
-    gap: 0.6rem;
-    padding: 0.45rem 0.7rem;
-    font-size: 0.72rem;
+    bottom: 0.75rem;
+    left: 0.7rem;
+    gap: 0.5rem 0.7rem;
+    max-width: calc(100% - 1.4rem);
+    padding: 0.55rem 0.8rem;
+    font-size: 0.64rem;
   }
 }
 
-/* Respect des préférences d'accessibilité pour la réduction d'animation */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
