@@ -499,7 +499,19 @@ function selectionnerLieu(lieuId, centrerSurCarte) {
     const estCible = Number(btn.dataset.lieuId) === lieuId;
     btn.classList.toggle('est-selectionne', estCible);
     if (estCible && !centrerSurCarte) {
-      btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      // Défilement limité au conteneur de la liste pour afficher le lieu sans déplacer la carte
+      const conteneurListe = elementsDom.listeLieux;
+      if (conteneurListe.scrollHeight > conteneurListe.clientHeight) {
+        const rectListe = conteneurListe.getBoundingClientRect();
+        const rectBouton = btn.getBoundingClientRect();
+        const decalageCentre =
+          rectBouton.top - rectListe.top - (rectListe.height - rectBouton.height) / 2;
+
+        conteneurListe.scrollTo({
+          top: Math.max(0, (conteneurListe.scrollTop || 0) + decalageCentre),
+          behavior: 'smooth',
+        });
+      }
     }
   });
 

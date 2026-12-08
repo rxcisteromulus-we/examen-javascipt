@@ -59,7 +59,7 @@
           <h1 class="titre-principal">Abidjan Campus Map</h1>
         </div>
         <p class="sous-titre-academique">
-          L2 MIAGE · Institut Universitaire d'Abidjan · Cocody &amp; Yopougon
+          L2 MIAGE · Institut Universitaire d'Abidjan 
         </p>
       </div>
 
@@ -71,27 +71,12 @@
     <!-- Conteneur principal : panneau latéral à gauche, carte Leaflet à droite -->
     <main class="espace-travail">
       <!-- Panneau latéral gauche : recherche, filtres et liste synchronisée -->
-      <aside class="panneau-lateral" aria-label="Recherche et liste des lieux">
+      <aside class="panneau-lateral" >
         <!-- Zone du formulaire de recherche et des filtres combinés -->
-        <section class="section-filtres" aria-label="Filtres de recherche">
+        <section class="section-filtres" >
           <div class="groupe-champ">
             <label for="champ-recherche" class="libelle-champ">Rechercher un lieu</label>
             <div class="champ-recherche-conteneur">
-              <svg
-                class="icone-recherche"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
               <input
                 type="search"
                 id="champ-recherche"
@@ -131,7 +116,7 @@
               type="button"
               id="btn-autour-de-moi"
               class="bouton bouton-principal"
-              aria-pressed="false"
+             
             >
               Autour de moi (2 km)
             </button>
@@ -149,13 +134,12 @@
             id="zone-message-etat"
             class="message-etat"
             role="status"
-            aria-live="polite"
             hidden
           ></div>
         </section>
 
         <!-- Zone de la liste synchronisée avec les marqueurs visibles -->
-        <section class="section-resultats" aria-label="Liste des résultats">
+        <section class="section-resultats" >
           <div class="entete-liste">
             <h2 class="titre-section">Lieux affichés</h2>
             <span id="sous-compteur-liste" class="texte-mono-discret">0 / 0</span>
@@ -176,7 +160,7 @@
               stroke-width="1.75"
               stroke-linecap="round"
               stroke-linejoin="round"
-              aria-hidden="true"
+             
             >
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
@@ -197,38 +181,38 @@
       </aside>
 
       <!-- Zone droite : conteneur de la carte interactive Leaflet -->
-      <section class="zone-carte" aria-label="Carte interactive d'Abidjan">
+      <section class="zone-carte">
         <div id="carte" class="carte-leaflet"></div>
 
         <!-- Légende compacte des couleurs de marqueurs par catégorie -->
-        <div class="legende-carte" aria-label="Légende des catégories">
+        <div class="legende-carte">
           <span class="legende-item">
-            <span class="legende-repere legende-enseignement" aria-hidden="true"></span>
+            <span class="legende-repere legende-enseignement" ></span>
             Enseignement
           </span>
           <span class="legende-item">
-            <span class="legende-repere legende-bibliotheque" aria-hidden="true"></span>
+            <span class="legende-repere legende-bibliotheque"></span>
             Bibliothèque
           </span>
           <span class="legende-item">
-            <span class="legende-repere legende-sante" aria-hidden="true"></span>
+            <span class="legende-repere legende-sante" ></span>
             Santé
           </span>
           <span class="legende-item">
-            <span class="legende-repere legende-gare" aria-hidden="true"></span>
+            <span class="legende-repere legende-gare" ></span>
             Gare
           </span>
         </div>
       </section>
     </main>
 
-    <!-- Bibliothèque JavaScript Leaflet (v1.9.4) chargée avant app.js -->
+    <!-- Bibliothèque JavaScript Leaflet chargée avant app.js -->
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       crossorigin=""
     ></script>
 
-    <!-- Script principal de l'application (Exercice 1) -->
+    <!-- Script principal de l'application  -->
     <script src="app.js" defer></script>
   </body>
 </html>
