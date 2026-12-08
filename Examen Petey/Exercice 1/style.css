@@ -1,26 +1,28 @@
 /* ==========================================================================
-   Abidjan Campus Map — palette Ink · Navy · Royal · Lime · White
-   Le bleu fait le travail, le lime attire le clic.
+   Abidjan Campus Map — palette Forêt · Pin · Mousse · Sauge · Menthe
+   Dégradé forêt : de la menthe claire au vert profond.
    ========================================================================== */
 
 :root {
-  --ink: #0B0F14;
-  --navy: #0B1A5C;
-  --royal: #2F5BFF;
-  --lime: #D4F53C;
+  --abyss: #051F20;
+  --pine: #0B2B26;
+  --forest: #163832;
+  --moss: #235347;
+  --sage: #8EB69B;
+  --mint: #DAF1DE;
   --white: #FFFFFF;
 
-  --bg-canvas: #eef1ff;
-  --bg-panel: #ffffff;
+  --bg-canvas: #DAF1DE;
+  --bg-panel: #f4fbf5;
   --bg-input: #ffffff;
-  --bg-soft: #f3f5ff;
-  --bg-hover: rgba(47, 91, 255, 0.07);
-  --bg-selected: rgba(47, 91, 255, 0.09);
-  --border-subtle: rgba(11, 26, 92, 0.2);
-  --border-hairline: rgba(11, 26, 92, 0.1);
+  --bg-soft: #e6f4e8;
+  --bg-hover: rgba(218, 241, 222, 0.3);
+  --bg-selected: rgba(142, 182, 155, 0.12);
+  --border-subtle: rgba(22, 56, 50, 0.28);
+  --border-hairline: rgba(22, 56, 50, 0.1);
 
-  --text-primary: var(--ink);
-  --text-secondary: #4a5578;
+  --text-primary: var(--abyss);
+  --text-secondary: #4d6b5f;
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -29,7 +31,7 @@
   --radius-lg: 28px;
   --radius-md: 16px;
   --radius-sm: 999px;
-  --shadow-panel: 0 18px 44px rgba(11, 26, 92, 0.16);
+  --shadow-panel: 0 18px 44px rgba(22, 56, 50, 0.16);
   --transition-fast: 170ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
@@ -67,8 +69,8 @@ body {
   gap: 1.5rem;
   padding: 1rem clamp(1.1rem, 3vw, 2.4rem);
   color: var(--white);
-  background: linear-gradient(100deg, var(--ink) 0%, var(--navy) 52%, var(--royal) 100%);
-  box-shadow: 0 8px 24px rgba(11, 26, 92, 0.25);
+  background: linear-gradient(100deg, var(--abyss) 0%, var(--pine) 40%, var(--forest) 75%, var(--moss) 100%);
+  box-shadow: 0 8px 24px rgba(22, 56, 50, 0.25);
   flex-shrink: 0;
 }
 
@@ -97,8 +99,8 @@ body {
   width: 12px;
   height: 12px;
   border-radius: 3px;
-  background: var(--lime);
-  box-shadow: 0 0 0 4px rgba(212, 245, 60, 0.22);
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgba(218, 241, 222, 0.22);
   flex: 0 0 auto;
 }
 
@@ -118,8 +120,8 @@ body {
   min-height: 38px;
   padding: 0.45rem 1rem;
   border-radius: 999px;
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--mint);
+  color: var(--abyss);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
@@ -136,9 +138,14 @@ body {
   min-height: 0;
   padding: 16px 18px 18px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 0% 100%, rgba(212, 245, 60, 0.28), transparent 40%),
-    linear-gradient(165deg, #f5f7ff 0%, #dde4ff 45%, #9fb3ff 100%);
+  background: linear-gradient(
+    180deg,
+    #DAF1DE 0%,
+    #b9d8c3 22%,
+    #8EB69B 42%,
+    #235347 70%,
+    #0B2B26 100%
+  );
 }
 
 .panneau-lateral {
@@ -168,7 +175,7 @@ body {
 }
 
 .libelle-champ {
-  color: var(--navy);
+  color: var(--forest);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   font-weight: 500;
@@ -185,7 +192,7 @@ body {
   border-radius: var(--radius-sm);
   outline: none;
   background-color: var(--bg-input);
-  color: var(--ink);
+  color: var(--abyss);
   font-family: var(--font-body);
   font-size: 0.86rem;
   transition:
@@ -195,22 +202,22 @@ body {
 }
 
 .champ-saisie::placeholder {
-  color: #8089a8;
+  color: #7f9a8b;
   opacity: 1;
 }
 
 .champ-saisie:hover,
 .champ-select:hover {
-  border-color: var(--royal);
+  border-color: var(--sage);
 }
 
 .champ-saisie:focus-visible,
 .champ-select:focus-visible,
 .bouton:focus-visible,
 .element-lieu:focus-visible {
-  outline: 3px solid rgba(47, 91, 255, 0.4);
+  outline: 3px solid rgba(35, 83, 71, 0.35);
   outline-offset: 2px;
-  border-color: var(--royal);
+  border-color: var(--sage);
 }
 
 .grille-selecteurs {
@@ -258,57 +265,57 @@ body {
 
 /* Le lime = le bouton d'action principal */
 .bouton-principal {
-  background: var(--lime);
-  color: var(--ink);
-  box-shadow: 0 6px 16px rgba(160, 190, 0, 0.35);
+  background: var(--moss);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(35, 83, 71, 0.35);
 }
 
 .bouton-principal:hover {
-  background: var(--ink);
-  color: var(--lime);
-  box-shadow: 0 8px 18px rgba(11, 15, 20, 0.25);
+  background: var(--forest);
+  color: var(--white);
+  box-shadow: 0 8px 18px rgba(5, 31, 32, 0.3);
 }
 
 .bouton-principal[aria-pressed='true'] {
-  border-color: var(--navy);
-  background: var(--navy);
-  color: var(--lime);
+  border-color: var(--abyss);
+  background: var(--abyss);
+  color: var(--mint);
 }
 
 .bouton-secondaire {
   border-color: var(--border-subtle);
   background: var(--white);
-  color: var(--navy);
+  color: var(--forest);
 }
 
 .bouton-secondaire:hover {
-  border-color: var(--royal);
+  border-color: var(--sage);
   background: var(--bg-soft);
-  color: var(--royal);
+  color: var(--moss);
 }
 
 .message-etat {
   padding: 0.7rem 1rem;
-  border: 1px solid rgba(47, 91, 255, 0.3);
+  border: 1px solid rgba(142, 182, 155, 0.5);
   border-radius: 18px;
-  background: rgba(47, 91, 255, 0.08);
-  color: var(--navy);
+  background: rgba(218, 241, 222, 0.3);
+  color: var(--forest);
   font-size: 0.79rem;
   line-height: 1.5;
 }
 
 .message-etat.erreur {
-  border-color: var(--navy);
-  background: rgba(11, 26, 92, 0.09);
-  color: var(--navy);
+  border-color: var(--abyss);
+  background: rgba(5, 31, 32, 0.1);
+  color: var(--abyss);
   font-weight: 600;
-  box-shadow: inset 4px 0 0 var(--ink);
+  box-shadow: inset 4px 0 0 var(--abyss);
 }
 
 .message-etat.succes {
-  border-color: rgba(120, 140, 0, 0.45);
-  background: rgba(212, 245, 60, 0.35);
-  color: var(--ink);
+  border-color: rgba(22, 56, 50, 0.35);
+  background: rgba(22, 56, 50, 0.08);
+  color: var(--forest);
 }
 
 /* Liste des lieux */
@@ -331,7 +338,7 @@ body {
 
 .titre-section {
   margin: 0;
-  color: var(--ink);
+  color: var(--abyss);
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
@@ -339,7 +346,7 @@ body {
 }
 
 .texte-mono-discret {
-  color: var(--royal);
+  color: var(--moss);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
@@ -353,7 +360,7 @@ body {
   padding: 0 3px 1px 0;
   overflow-y: auto;
   list-style: none;
-  scrollbar-color: rgba(47, 91, 255, 0.4) transparent;
+  scrollbar-color: rgba(142, 182, 155, 0.55) transparent;
   scrollbar-width: thin;
 }
 
@@ -378,19 +385,19 @@ body {
 
 .element-lieu:hover {
   transform: translateY(-1px);
-  border-color: var(--royal);
-  background: #f6f8ff;
-  box-shadow: 0 8px 18px rgba(47, 91, 255, 0.14);
+  border-color: var(--sage);
+  background: #ecf8ee;
+  box-shadow: 0 8px 18px rgba(142, 182, 155, 0.2);
 }
 
 .element-lieu.est-selectionne {
-  border-color: var(--royal);
+  border-color: var(--sage);
   background: var(--bg-selected);
-  box-shadow: inset 4px 0 0 var(--royal);
+  box-shadow: inset 4px 0 0 var(--moss);
 }
 
 .lieu-nom {
-  color: var(--ink);
+  color: var(--abyss);
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 700;
@@ -418,33 +425,33 @@ body {
   content: '';
   width: 8px;
   height: 8px;
-  border: 1px solid rgba(11, 15, 20, 0.28);
+  border: 1px solid rgba(5, 31, 32, 0.28);
   border-radius: 50%;
-  background: var(--repere, var(--royal));
+  background: var(--repere, var(--moss));
 }
 
 .lieu-categorie-enseignement {
-  --repere: var(--royal);
-  color: var(--royal);
+  --repere: var(--sage);
+  color: #2f6f55;
 }
 
 .lieu-categorie-bibliotheque {
-  --repere: var(--lime);
-  color: #5f6f00;
+  --repere: var(--mint);
+  color: #587a66;
 }
 
 .lieu-categorie-sante {
-  --repere: var(--navy);
-  color: var(--navy);
+  --repere: var(--moss);
+  color: var(--forest);
 }
 
 .lieu-categorie-gare {
-  --repere: var(--ink);
-  color: var(--ink);
+  --repere: var(--abyss);
+  color: var(--abyss);
 }
 
 .lieu-coordonnees {
-  color: #7a83a3;
+  color: #7f9a8b;
   font-family: var(--font-mono);
   font-size: 0.67rem;
   font-variant-numeric: tabular-nums;
@@ -457,7 +464,7 @@ body {
   gap: 0.9rem;
   margin-top: 1rem;
   padding: 1.5rem 1rem;
-  border: 1px dashed rgba(47, 91, 255, 0.4);
+  border: 1px dashed rgba(142, 182, 155, 0.55);
   border-radius: var(--radius-md);
   background: var(--bg-soft);
   text-align: center;
@@ -495,9 +502,9 @@ body {
   z-index: 450;
   padding: 0.55rem 0.9rem;
   border-radius: 999px;
-  background: var(--ink);
-  box-shadow: 0 5px 16px rgba(11, 15, 20, 0.25);
-  color: var(--lime);
+  background: var(--abyss);
+  box-shadow: 0 5px 16px rgba(5, 31, 32, 0.25);
+  color: var(--mint);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 500;
@@ -519,7 +526,7 @@ body {
   overflow: hidden;
   border: 1px solid var(--border-subtle) !important;
   border-radius: 18px !important;
-  box-shadow: 0 5px 16px rgba(11, 26, 92, 0.18) !important;
+  box-shadow: 0 5px 16px rgba(22, 56, 50, 0.18) !important;
 }
 
 .leaflet-control-zoom a {
@@ -527,12 +534,12 @@ body {
   height: 34px !important;
   border-color: var(--border-hairline) !important;
   background: var(--white) !important;
-  color: var(--navy) !important;
+  color: var(--forest) !important;
   line-height: 34px !important;
 }
 
 .leaflet-control-zoom a:hover {
-  background: var(--royal) !important;
+  background: var(--moss) !important;
   color: var(--white) !important;
 }
 
@@ -540,20 +547,20 @@ body {
   padding: 3px 8px !important;
   border-radius: 8px 0 0 0;
   background: rgba(255, 255, 255, 0.92) !important;
-  color: #4a5578 !important;
+  color: #4d6b5f !important;
   font-size: 0.65rem !important;
 }
 
 .leaflet-control-attribution a {
-  color: var(--royal) !important;
+  color: var(--moss) !important;
 }
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
   border: 1px solid var(--border-hairline);
   background: var(--white) !important;
-  color: var(--ink) !important;
-  box-shadow: 0 12px 30px rgba(11, 26, 92, 0.22) !important;
+  color: var(--abyss) !important;
+  box-shadow: 0 12px 30px rgba(22, 56, 50, 0.22) !important;
 }
 
 .leaflet-popup-content-wrapper {
@@ -561,7 +568,7 @@ body {
 }
 
 .leaflet-popup-close-button {
-  color: var(--navy) !important;
+  color: var(--forest) !important;
 }
 
 .popup-fiche {
@@ -573,7 +580,7 @@ body {
 
 .popup-titre {
   margin: 0;
-  color: var(--ink);
+  color: var(--abyss);
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 700;
@@ -588,7 +595,7 @@ body {
 
 .popup-coords {
   margin: 0;
-  color: var(--royal);
+  color: var(--moss);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
@@ -606,7 +613,7 @@ body {
   height: 18px;
   border: 3px solid var(--white);
   border-radius: 50%;
-  box-shadow: 0 1px 6px rgba(11, 15, 20, 0.55);
+  box-shadow: 0 0 0 1px rgba(5, 31, 32, 0.5), 0 1px 6px rgba(5, 31, 32, 0.55);
   transition:
     transform var(--transition-fast),
     box-shadow var(--transition-fast);
@@ -614,23 +621,23 @@ body {
 
 .marqueur-point.est-actif {
   transform: scale(1.35);
-  box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--royal), 0 2px 8px rgba(11, 15, 20, 0.4);
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--abyss), 0 2px 8px rgba(5, 31, 32, 0.4);
 }
 
 .marqueur-enseignement {
-  background: var(--royal);
+  background: var(--sage);
 }
 
 .marqueur-bibliotheque {
-  background: var(--lime);
+  background: var(--mint);
 }
 
 .marqueur-sante {
-  background: var(--navy);
+  background: var(--moss);
 }
 
 .marqueur-gare {
-  background: var(--ink);
+  background: var(--abyss);
 }
 
 /* Légende flottante */
@@ -647,8 +654,8 @@ body {
   border: 1px solid var(--border-hairline);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 6px 20px rgba(11, 26, 92, 0.2);
-  color: var(--navy);
+  box-shadow: 0 6px 20px rgba(22, 56, 50, 0.2);
+  color: var(--forest);
   font-size: 0.7rem;
   font-weight: 600;
   backdrop-filter: blur(8px);
@@ -665,24 +672,24 @@ body {
   display: inline-block;
   width: 10px;
   height: 10px;
-  border: 1px solid rgba(11, 15, 20, 0.3);
+  border: 1px solid rgba(5, 31, 32, 0.3);
   border-radius: 50%;
 }
 
 .legende-enseignement {
-  background: var(--royal);
+  background: var(--sage);
 }
 
 .legende-bibliotheque {
-  background: var(--lime);
+  background: var(--mint);
 }
 
 .legende-sante {
-  background: var(--navy);
+  background: var(--moss);
 }
 
 .legende-gare {
-  background: var(--ink);
+  background: var(--abyss);
 }
 
 /* Adaptation tablette et mobile */
