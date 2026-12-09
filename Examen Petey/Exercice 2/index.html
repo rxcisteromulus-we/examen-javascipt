@@ -6,12 +6,12 @@
     <title>QCM Informatique L2 MIAGE - IUA</title>
     <meta
       name="description"
-      content="Application interactive de QCM en informatique (Algorithmique et Réseaux informatiques) pour la Licence 2 MIAGE à l'Institut Universitaire d'Abidjan."
+      content="Application interactive de QCM en informatique "
     />
-    <meta property="og:title" content="QCM Informatique L2 MIAGE - IUA" />
+    <meta property="og:title" content="QCM Informatique  " />
     <meta
       property="og:description"
-      content="Application interactive de QCM en informatique (Algorithmique et Réseaux informatiques) pour la Licence 2 MIAGE à l'Institut Universitaire d'Abidjan."
+      content="Application interactive de QCM en informatique "
     />
     <meta property="og:type" content="website" />
 
@@ -25,30 +25,23 @@
 
     <!-- Feuille de style principale (relative pour fonctionner sous Live Server / http.server) -->
     <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="/index.css">
-</head>
+  </head>
   <body>
     <!-- Halo lumineux discret d'arrière-plan (pure décoration CSS non interactive) -->
-    <div class="arriere-plan-halo" aria-hidden="true"></div>
+    <div class="arriere-plan-halo"></div>
 
     <!-- En-tête institutionnel sobre sur une seule ligne -->
     <header class="entete-principale">
       <div class="conteneur entete-contenu">
-        <span class="marque-titre">IUA · Licence 2 MIAGE</span>
-        <span class="entete-contexte">JavaScript &amp; jQuery · Exercice 2</span>
+        <span class="marque-titre"> Licence 2 MIAGE</span>
+        <span class="entete-contexte">Exercice 2</span>
       </div>
     </header>
 
     <!-- Zone de contenu principale centrée -->
     <main class="conteneur zone-principale">
       <!-- Bandeau d'erreur affiché uniquement si le chargement de questions.json échoue -->
-      <section
-        id="bloc-erreur"
-        class="panneau panneau-erreur"
-        role="alert"
-        aria-live="assertive"
-        hidden
-      >
+      <section id="bloc-erreur" class="panneau panneau-erreur" hidden>
         <div class="erreur-entete">
           <svg
             class="icone-alerte"
@@ -60,7 +53,6 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            aria-hidden="true"
           >
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="8" x2="12" y2="12"></line>
@@ -74,7 +66,7 @@
       <!-- =================================================================== -->
       <!-- ÉCRAN 1 : ACCUEIL, CHOIX DU THÈME ET HISTORIQUE DES TENTATIVES       -->
       <!-- =================================================================== -->
-      <section id="ecran-accueil" class="ecran" aria-labelledby="titre-accueil">
+      <section id="ecran-accueil" class="ecran">
         <div class="panneau panneau-accueil">
           <div class="hero-intro">
             <p class="sur-titre">Institut Universitaire d'Abidjan · Évaluation continue</p>
@@ -86,16 +78,11 @@
           </div>
 
           <!-- Grille de sélection des deux thèmes imposés par le sujet -->
-          <div class="grille-themes" role="group" aria-label="Choix du thème du questionnaire">
-            <button
-              type="button"
-              class="carte-theme"
-              data-theme="Algorithmique"
-              aria-pressed="false"
-            >
+          <div class="grille-themes">
+            <button type="button" class="carte-theme" data-theme="Algorithmique">
               <div class="carte-theme-haut">
                 <span class="carte-theme-index">01</span>
-                <span class="carte-theme-etat" aria-hidden="true">Sélectionner</span>
+                <span class="carte-theme-etat">Sélectionner</span>
               </div>
               <h2 class="carte-theme-titre">Algorithmique</h2>
               <p class="carte-theme-desc">
@@ -106,15 +93,10 @@
               </p>
             </button>
 
-            <button
-              type="button"
-              class="carte-theme"
-              data-theme="Réseaux informatiques"
-              aria-pressed="false"
-            >
+            <button type="button" class="carte-theme" data-theme="Réseaux informatiques">
               <div class="carte-theme-haut">
                 <span class="carte-theme-index">02</span>
-                <span class="carte-theme-etat" aria-hidden="true">Sélectionner</span>
+                <span class="carte-theme-etat">Sélectionner</span>
               </div>
               <h2 class="carte-theme-titre">Réseaux informatiques</h2>
               <p class="carte-theme-desc">
@@ -138,7 +120,7 @@
         </div>
 
         <!-- Extension : Historique persistant des tentatives via localStorage -->
-        <section id="section-historique" class="panneau panneau-historique" aria-labelledby="titre-historique">
+        <section id="section-historique" class="panneau panneau-historique">
           <div class="historique-entete">
             <div>
               <h2 id="titre-historique">Historique des tentatives</h2>
@@ -178,42 +160,25 @@
       <!-- =================================================================== -->
       <!-- ÉCRAN 2 : QUESTIONNAIRE INTERACTIF (1 QUESTION À LA FOIS)           -->
       <!-- =================================================================== -->
-      <section
-        id="ecran-questionnaire"
-        class="ecran"
-        aria-labelledby="enonce-question"
-        hidden
-      >
+      <section id="ecran-questionnaire" class="ecran" hidden>
         <div class="panneau panneau-questionnaire">
           <!-- En-tête de progression en direct -->
           <div class="progression-entete">
             <div class="progression-metadonnees">
               <span id="titre-theme-actif" class="theme-actif-texte">Thème</span>
-              <span class="separateur-meta" aria-hidden="true">·</span>
-              <span id="texte-progression" class="texte-progression" aria-live="polite">
+              <span class="separateur-meta">·</span>
+              <span id="texte-progression" class="texte-progression">
                 Question 1 sur 10. 0 réponse donnée
               </span>
             </div>
 
             <!-- Barre de progression visuelle -->
-            <div
-              id="barre-progression"
-              class="barre-progression-piste"
-              role="progressbar"
-              aria-valuemin="1"
-              aria-valuemax="10"
-              aria-valuenow="1"
-              aria-label="Progression dans le questionnaire"
-            >
+            <div id="barre-progression" class="barre-progression-piste">
               <div id="barre-progression-remplissage" class="barre-progression-remplissage"></div>
             </div>
 
             <!-- Repères rapides cliquables 1 à 10 -->
-            <nav
-              id="navigation-puces"
-              class="grille-puces"
-              aria-label="Navigation directe par numéro de question"
-            ></nav>
+            <nav id="navigation-puces" class="grille-puces"></nav>
           </div>
 
           <!-- Zone d'affichage de la question active -->
@@ -250,7 +215,7 @@
       <!-- =================================================================== -->
       <!-- ÉCRAN 3 : RÉSULTAT FINAL ET CORRIGÉ DÉTAILLÉ                        -->
       <!-- =================================================================== -->
-      <section id="ecran-resultat" class="ecran" aria-labelledby="titre-resultat" hidden>
+      <section id="ecran-resultat" class="ecran" hidden>
         <!-- Panneau de synthèse du score -->
         <div class="panneau panneau-synthese">
           <div class="synthese-entete">
@@ -258,7 +223,7 @@
               <p id="resultat-theme-label" class="sur-titre">Résultat du questionnaire</p>
               <h1 id="titre-resultat">Bilan de la tentative</h1>
             </div>
-            <div class="bloc-score" aria-live="polite">
+            <div class="bloc-score">
               <span id="score-final" class="score-valeur">0 / 10</span>
               <span id="appreciation-score" class="score-appreciation"></span>
             </div>
@@ -302,12 +267,11 @@
             </div>
 
             <!-- Contrôle segmenté pour filtrer Toutes vs Erreurs uniquement -->
-            <div id="filtre-corrige" class="barre-filtre" role="group" aria-label="Filtrer le corrigé">
+            <div id="filtre-corrige" class="barre-filtre">
               <button
                 type="button"
                 id="btn-filtre-tout"
                 class="bouton-filtre est-actif"
-                aria-pressed="true"
               >
                 Toutes (10)
               </button>
@@ -315,7 +279,6 @@
                 type="button"
                 id="btn-filtre-erreurs"
                 class="bouton-filtre"
-                aria-pressed="false"
               >
                 Erreurs uniquement (0)
               </button>
@@ -338,15 +301,7 @@
     <!-- =================================================================== -->
     <!-- BOÎTE MODALE : ALERTE LORSQU'IL RESTE DES QUESTIONS SANS RÉPONSE     -->
     <!-- =================================================================== -->
-    <div
-      id="modale-confirmation"
-      class="modale-voile"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="titre-modale"
-      aria-describedby="message-modale"
-      hidden
-    >
+    <div id="modale-confirmation" class="modale-voile" hidden>
       <div class="modale-boite">
         <div class="modale-entete">
           <svg
@@ -359,7 +314,6 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            aria-hidden="true"
           >
             <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
             <line x1="12" y1="9" x2="12" y2="13"></line>
@@ -383,6 +337,6 @@
 
     <!-- Script applicatif principal -->
     <script src="app.js" defer></script>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

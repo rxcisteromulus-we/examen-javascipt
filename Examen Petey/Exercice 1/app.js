@@ -1,8 +1,4 @@
-/* ==========================================================================
-   SCRIPT PRINCIPAL : Carte interactive des lieux utiles à Abidjan
-   Matière : JavaScript et jQuery (Licence 2 MIAGE - IUA)
-   Auteur  : Étudiant L2 MIAGE (Exercice 1)
-   ========================================================================== */
+
 
 'use strict';
 

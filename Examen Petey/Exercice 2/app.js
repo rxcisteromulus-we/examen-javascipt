@@ -1,16 +1,5 @@
 "use strict";
 
-/* ============================================================================
-   APPLICATION QCM INTERACTIF - LICENCE 2 MIAGE (IUA)
-   Matière : JavaScript et jQuery - Exercice 2
-   Fonctionnalités :
-   - Chargement asynchrone et validation stricte de questions.json (fetch)
-   - Tirage aléatoire de 10 questions sans doublon (Fisher-Yates)
-   - Navigation complète (Précédent, Suivant, puces 1 à 10) avec sauvegarde
-   - Confirmation modale si des questions restent sans réponse
-   - Calcul du score, corrigé détaillé filtrable (Toutes / Erreurs)
-   - Historique persistant sécurisé dans localStorage
-   ============================================================================ */
 
 /* --------------------------------------------------------------------------
    1. CONSTANTES ET ÉTAT GLOBAL DE L'APPLICATION
